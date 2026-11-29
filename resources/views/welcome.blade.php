@@ -47,8 +47,8 @@
                 <a href="{{ route('login') }}" class="btn btn-custom btn-lg">
                     <i class="fas fa-sign-in-alt me-2"></i> تسجيل الدخول
                 </a>
-                <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg">
-                    <i class="fas fa-user-plus me-2"></i> إنشاء حساب
+                <a href="{{ route('portal.admission') }}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-user-plus me-2"></i> القبول والتسجيل
                 </a>
             @else
                 <a href="{{ route('dashboard') }}" class="btn btn-custom btn-lg">

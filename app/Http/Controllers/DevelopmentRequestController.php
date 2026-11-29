@@ -9,6 +9,12 @@ use Illuminate\Support\Facades\Validator;
 
 class DevelopmentRequestController extends Controller
 {
+    /** وحدة مشاريع التخرج: لأطرافها فقط (طالب/مشرف/مدير). */
+    public function __construct()
+    {
+        $this->middleware('project.module');
+    }
+
     /**
      * عرض قائمة طلبات التطوير
      */

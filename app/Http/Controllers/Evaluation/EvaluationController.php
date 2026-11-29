@@ -11,6 +11,12 @@ use Illuminate\Support\Facades\Validator;
 
 class EvaluationController extends Controller
 {
+    /** وحدة مشاريع التخرج: لأطرافها فقط (طالب/مشرف/مدير). */
+    public function __construct()
+    {
+        $this->middleware('project.module');
+    }
+
     /**
      * عرض قائمة التقييمات حسب دور المستخدم
      */

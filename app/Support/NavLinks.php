@@ -14,8 +14,7 @@ class NavLinks
 {
     public static function academic(User $u): array
     {
-        $isAdmin = $u->isAdmin() || $u->hasRole('admin');
-        $has = fn (string $p) => $isAdmin || $u->hasPermission($p);
+        $has = fn (string $p) => $u->hasPermission($p); // المدير يتجاوز كل الصلاحيات عدا صلاحيات "Own" الخاصة بالطالب
         return array_values(array_filter([
         // الطالب
         $has('enrollments.viewOwn') ? ['student.enrollments.index', 'fa-clipboard-list', 'تسجيلاتي', 'student.enrollments.*', 'الشؤون الأكاديمية'] : null,

@@ -12,6 +12,12 @@ use App\Mail\SupervisorChangeRequestMail;
 
 class SupervisorChangeRequestController extends Controller
 {
+    /** وحدة مشاريع التخرج: لأطرافها فقط (طالب/مشرف/مدير). */
+    public function __construct()
+    {
+        $this->middleware('project.module');
+    }
+
     public function index(Request $request)
     {
         $user = auth()->user();

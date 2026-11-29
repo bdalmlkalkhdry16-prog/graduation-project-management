@@ -11,6 +11,12 @@ use Illuminate\Support\Facades\Validator;
 
 class ProjectMemberController extends Controller
 {
+    /** وحدة مشاريع التخرج: لأطرافها فقط (طالب/مشرف/مدير). */
+    public function __construct()
+    {
+        $this->middleware('project.module');
+    }
+
     /**
      * عرض أعضاء المشروع
      */

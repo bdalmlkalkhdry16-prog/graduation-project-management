@@ -11,6 +11,12 @@ use Illuminate\Support\Facades\Storage;
 
 class ProjectFileController extends Controller
 {
+    /** وحدة مشاريع التخرج: لأطرافها فقط (طالب/مشرف/مدير). */
+    public function __construct()
+    {
+        $this->middleware('project.module');
+    }
+
     /**
      * عرض قائمة ملفات المشروع
      */

@@ -113,15 +113,7 @@ Route::middleware('guest')->group(function () {
         'login'
     ]);
 
-    Route::get('/register', [
-        AuthController::class,
-        'showRegisterForm'
-    ])->name('register');
-
-    Route::post('/register', [
-        AuthController::class,
-        'register'
-    ]);
+    // التسجيل الذاتي ملغى بقرار: الحسابات تُنشأ من شؤون الطلاب/المدير بعد القبول الرسمي.
 });
 
 
@@ -746,36 +738,6 @@ Route::middleware('auth')
     });
 
 
-// =========================================================================
-// مسارات اختبار الصلاحيات
-// =========================================================================
-
-Route::middleware('auth')
-    ->group(function () {
-
-        Route::get(
-            '/test-admin',
-            fn() => '✅ مدير'
-        )
-            ->middleware('admin')
-            ->name('test.admin');
-
-
-        Route::get(
-            '/test-supervisor',
-            fn() => '✅ مشرف'
-        )
-            ->middleware('supervisor')
-            ->name('test.supervisor');
-
-
-        Route::get(
-            '/test-student',
-            fn() => '✅ طالب'
-        )
-            ->middleware('student')
-            ->name('test.student');
-    });
 
 
 // =========================================================================
@@ -1084,7 +1046,7 @@ Route::middleware([
 // =========================================================================
 
 Route::fallback(function () {
-    return view('errors.404');
+    return response()->view('errors.404', [], 404);
 });
 
 

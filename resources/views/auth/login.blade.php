@@ -103,7 +103,7 @@
         <hr class="my-4">
 
         <div class="text-center">
-            <p class="mb-0">ليس لديك حساب؟ <a href="{{ route('register') }}" class="register-link">سجل الآن</a></p>
+            <p class="mb-0">الحسابات تُنشأ من شؤون الطلاب بعد القبول الرسمي — <a href="{{ route('portal.admission') }}" class="register-link">معلومات القبول</a></p>
         </div>
     </div>
 </div>
