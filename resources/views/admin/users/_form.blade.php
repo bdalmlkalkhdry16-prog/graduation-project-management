@@ -2,8 +2,10 @@
     $currentRole = old('role');
 
     if (!$currentRole && isset($user)) {
-        $currentRole = optional($user->newRoles->first())->slug ?? $user->role;
+        $currentRole = optional($user->newRoles->first(fn ($r) => in_array($r->slug, \App\Http\Controllers\Admin\UserController::PRIMARY_ROLES)))->slug ?? $user->role;
     }
+    $extraRoleList = \App\Models\Role::whereIn('slug', \App\Http\Controllers\Admin\UserController::EXTRA_ROLES)->orderBy('id')->get();
+    $heldExtra = old('extra_roles', isset($user) ? $user->newRoles->pluck('slug')->all() : []);
 @endphp
 
 <div class="mb-3">
@@ -277,3 +279,19 @@
     toggleFields();
 </script>
 @endpush
+
+<div class="mb-3">
+    <label class="form-label">أدوار إضافية (ترقية) <small class="text-muted">— تُمنح فوق الدور الرئيسي، حتى للطالب</small></label>
+    <input type="hidden" name="extra_roles_present" value="1">
+    <div class="row">
+        @foreach ($extraRoleList as $er)
+            <div class="col-md-6">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="extra_roles[]" value="{{ $er->slug }}" id="er-{{ $er->slug }}"
+                        {{ in_array($er->slug, $heldExtra, true) ? 'checked' : '' }}>
+                    <label class="form-check-label" for="er-{{ $er->slug }}">{{ $er->name }}</label>
+                </div>
+            </div>
+        @endforeach
+    </div>
+</div>

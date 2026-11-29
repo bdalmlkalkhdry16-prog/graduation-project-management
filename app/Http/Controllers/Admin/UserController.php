@@ -14,6 +14,42 @@ use Illuminate\Support\Facades\Validator;
 
 class UserController extends Controller
 {
+    /** الأدوار الرئيسية التي تحدَّد من قائمة «الدور». */
+    public const PRIMARY_ROLES = ['admin', 'supervisor', 'student', 'faculty', 'staff'];
+
+    /** أدوار إضافية يمنحها المدير فوق الدور الرئيسي (حتى للطالب). */
+    public const EXTRA_ROLES = ['media', 'student_affairs', 'accountant', 'control', 'eservices_officer'];
+
+    /** users.role القديم (enum: student,supervisor,admin,staff): عضو هيئة التدريس يُخزَّن مشرفًا، والموظف موظفًا (لا مديرًا). */
+    public static function legacyRoleFor(string $role): string
+    {
+        return match ($role) {
+            'faculty' => 'supervisor',
+            default => $role,
+        };
+    }
+
+    /** يزامن الأدوار الإضافية إن أُرسلت القائمة في النموذج، وإلا تبقى كما هي. */
+    private function syncExtraRoles(User $user, Request $request): void
+    {
+        if (! $request->boolean('extra_roles_present')) {
+            return;
+        }
+
+        $extraIds = Role::whereIn('slug', self::EXTRA_ROLES)->pluck('id');
+        $user->userRoles()->whereIn('role_id', $extraIds)->delete();
+
+        foreach (Role::whereIn('slug', (array) $request->input('extra_roles', []))->get() as $role) {
+            UserRole::create([
+                'user_id' => $user->id,
+                'role_id' => $role->id,
+                'department_id' => null,
+                'assigned_at' => now(),
+                'assigned_by' => auth()->id(),
+            ]);
+        }
+    }
+
     public function index(Request $request)
     {
         $query = User::query();
@@ -74,6 +110,8 @@ class UserController extends Controller
             'phone' => 'nullable|string|max:20',
             'specialization_id' => 'nullable|exists:specializations,id',
             'is_active' => 'boolean',
+            'extra_roles' => 'nullable|array',
+            'extra_roles.*' => 'in:'.implode(',', self::EXTRA_ROLES),
         ]);
 
         if ($validator->fails()) {
@@ -89,11 +127,7 @@ class UserController extends Controller
              * في الصلاحيات. نخزن قيمة متوافقة فقط حتى لا نكسر
              * أجزاء المشروع القديمة.
              */
-            $legacyRole = match ($request->role) {
-                'faculty' => 'faculty',
-                'staff' => 'admin',
-                default => $request->role,
-            };
+            $legacyRole = self::legacyRoleFor($request->role);
 
             $user = User::create([
                 'name' => $request->name,
@@ -144,6 +178,8 @@ class UserController extends Controller
                 }
             }
 
+            $this->syncExtraRoles($user, $request);
+
             $this->logActivity('create', 'User', $user->id);
         });
 
@@ -189,6 +225,8 @@ class UserController extends Controller
             'specialization_id' => 'nullable|exists:specializations,id',
             'is_active' => 'boolean',
             'password' => 'nullable|string|min:6|confirmed',
+            'extra_roles' => 'nullable|array',
+            'extra_roles.*' => 'in:'.implode(',', self::EXTRA_ROLES),
         ]);
 
         if ($validator->fails()) {
@@ -199,11 +237,7 @@ class UserController extends Controller
 
             $oldValues = $user->toArray();
 
-            $legacyRole = match ($request->role) {
-                'faculty' => 'faculty',
-                'staff' => 'staff',
-                default => $request->role,
-            };
+            $legacyRole = self::legacyRoleFor($request->role);
 
             $user->update([
                 'name' => $request->name,
@@ -235,7 +269,8 @@ class UserController extends Controller
              */
             $selectedRole = Role::where('slug', $request->role)->firstOrFail();
 
-            $user->userRoles()->delete();
+            // نحذف الأدوار الرئيسية فقط؛ الأدوار الإضافية (إعلامي، محاسب، كنترول…) تُدار من syncExtraRoles
+            $user->userRoles()->whereIn('role_id', Role::whereIn('slug', self::PRIMARY_ROLES)->pluck('id'))->delete();
 
             UserRole::create([
                 'user_id' => $user->id,
@@ -258,6 +293,8 @@ class UserController extends Controller
                     ]);
                 }
             }
+
+            $this->syncExtraRoles($user, $request);
 
             $this->logActivity(
                 'update',

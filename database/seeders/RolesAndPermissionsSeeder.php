@@ -130,6 +130,14 @@ class RolesAndPermissionsSeeder extends Seeder
                     'academic-records.viewAll',
                 ],
             ],
+            // دور الإعلامي: يمنحه المدير لأي مستخدم (حتى الطالب) لإدارة الإعلانات فقط.
+            'media' => [
+                'name' => 'إعلامي',
+                'description' => 'نشر الإعلانات والأخبار وتعديلها وحذفها',
+                'permissions' => [
+                    'announcements.manage',
+                ],
+            ],
             // E1 — موظف مخصص للبوابة الإلكترونية: يعالج طلبات الخدمات فقط.
             'eservices_officer' => [
                 'name' => 'موظف البوابة الإلكترونية',
@@ -150,7 +158,6 @@ class RolesAndPermissionsSeeder extends Seeder
             'fees.view',            // عرض أسعار الرسوم (للمحاسب)
             'fees.generate',        // توليد رسوم الطلاب للسنة الدراسية (للمحاسب)
             'fees.discount',        // إضافة/إلغاء خصم أو إعفاء على رسم طالب (غير ممنوحة لأي دور؛ المدير فقط)
-            'announcements.manage', // إدارة الإعلانات (غير ممنوحة لأي دور؛ المدير فقط)
             'payments.void',        // إلغاء دفعة بسبب (غير ممنوحة لأي دور؛ المدير فقط، وتُسند صراحةً عند الحاجة)
             'payments.record',      // تسجيل المدفوعات وإصدار سندات القبض (للمحاسب)
             'fees.viewOwn',         // الطالب يرى رسومه ودفعاته
