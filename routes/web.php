@@ -1150,6 +1150,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('staff/students/{studentProfile}/academic-record', [StaffAcademicRecordController::class, 'show'])->name('staff.academic-record');
 
+    Route::resource('manage/announcements', \App\Http\Controllers\AnnouncementController::class)->except('show')->names('announcements')->parameters(['announcements' => 'announcement']);
     Route::resource('fee-schedules', \App\Http\Controllers\FeeScheduleController::class)->except('show');
 
     Route::get('academic-settings', [AcademicSettingController::class, 'edit'])->name('academic-settings.edit');
@@ -1158,6 +1159,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('news', [\App\Http\Controllers\AnnouncementController::class, 'news'])->name('news.index');
     Route::get('academic-stats', [\App\Http\Controllers\AcademicStatsController::class, 'index'])->name('academic-stats');
     Route::get('accounting/reports/fees', [\App\Http\Controllers\Accounting\FeeReportController::class, 'index'])->name('accounting.reports.fees');
     Route::get('accounting/reports/fees/export', [\App\Http\Controllers\Accounting\FeeReportController::class, 'export'])->name('accounting.reports.fees.export');

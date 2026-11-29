@@ -230,5 +230,6 @@
         </div>
     </div>
 </div>
+@include('dashboard._announcements')
 @include('layouts._academic-links', ['variant' => 'cards'])
 @endsection

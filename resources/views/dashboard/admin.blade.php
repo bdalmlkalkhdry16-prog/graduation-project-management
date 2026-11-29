@@ -519,5 +519,6 @@
     </div>
     @include('stats._overview', ['overview' => $academic])
 </div>
+@include('dashboard._announcements')
 @include('layouts._academic-links', ['variant' => 'cards'])
 @endsection

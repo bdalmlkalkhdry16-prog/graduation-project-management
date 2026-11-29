@@ -59,8 +59,14 @@
             ]);
         }
 
+        $annItems = [$r('news.index', 'fa-bullhorn', 'الإعلانات', 'news.*')];
+        if (\Illuminate\Support\Facades\Gate::allows('manage', \App\Models\Announcement::class)) {
+            $annItems[] = $r('announcements.index', 'fa-edit', 'إدارة الإعلانات', 'announcements.*');
+        }
+        $add('الإعلانات', 'fa-bullhorn', $annItems);
+
         $order = ['إدارة الهيكل الأكاديمي', 'شؤون الطلاب', 'الشؤون الأكاديمية', 'الجداول الدراسية', 'الاختبارات والنتائج',
-            'الخدمات الإلكترونية', 'الإدارة المالية', 'مشاريع التخرج', 'التقارير والإحصائيات', 'إعدادات النظام'];
+            'الخدمات الإلكترونية', 'الإدارة المالية', 'مشاريع التخرج', 'الإعلانات', 'التقارير والإحصائيات', 'إعدادات النظام'];
         $ordered = [];
         foreach ($order as $t) { if (isset($groups[$t])) $ordered[$t] = $groups[$t]; }
         foreach ($groups as $t => $g) { $ordered[$t] ??= $g; }
