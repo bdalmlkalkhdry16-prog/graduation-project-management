@@ -1045,6 +1045,21 @@ Route::middleware([
 // صفحة الخطأ 404
 // =========================================================================
 
+
+// إدارة الهيكل الدراسي: المقررات، البرامج والمستويات والخطة الدراسية، الفصول والشعب.
+Route::middleware(['auth', 'permission:academic-structure.manage'])->prefix('academic')->name('academic.')->group(function () {
+    Route::resource('courses', \App\Http\Controllers\Academic\CourseController::class)->except('show');
+    Route::resource('programs', \App\Http\Controllers\Academic\ProgramController::class);
+    Route::post('programs/{program}/levels', [\App\Http\Controllers\Academic\LevelController::class, 'store'])->name('levels.store');
+    Route::put('levels/{level}', [\App\Http\Controllers\Academic\LevelController::class, 'update'])->name('levels.update');
+    Route::delete('levels/{level}', [\App\Http\Controllers\Academic\LevelController::class, 'destroy'])->name('levels.destroy');
+    Route::post('levels/{level}/plan', [\App\Http\Controllers\Academic\StudyPlanController::class, 'store'])->name('plan.store');
+    Route::put('study-plans/{studyPlan}', [\App\Http\Controllers\Academic\StudyPlanController::class, 'update'])->name('plan.update');
+    Route::delete('study-plans/{studyPlan}', [\App\Http\Controllers\Academic\StudyPlanController::class, 'destroy'])->name('plan.destroy');
+    Route::resource('terms', \App\Http\Controllers\Academic\TermController::class)->except('show');
+    Route::resource('sections', \App\Http\Controllers\Academic\SectionController::class)->except('show');
+});
+
 Route::fallback(function () {
     return response()->view('errors.404', [], 404);
 });

@@ -23,7 +23,7 @@
         // 2) وحدات النظام الأكاديمي حسب الصلاحيات
         foreach (\App\Support\NavLinks::academic($user) as [$route, $icon, $label, $pattern, $grp]) {
             $groupIcons = [
-                'الشؤون الأكاديمية' => 'fa-book-reader', 'شؤون الطلاب' => 'fa-users', 'الجداول الدراسية' => 'fa-calendar-week',
+                'إدارة الهيكل الأكاديمي' => 'fa-layer-group', 'الشؤون الأكاديمية' => 'fa-book-reader', 'شؤون الطلاب' => 'fa-users', 'الجداول الدراسية' => 'fa-calendar-week',
                 'الاختبارات والنتائج' => 'fa-clipboard-list', 'الخدمات الإلكترونية' => 'fa-th-large', 'الإدارة المالية' => 'fa-coins',
                 'التقارير والإحصائيات' => 'fa-chart-bar', 'إعدادات النظام' => 'fa-cog',
             ];

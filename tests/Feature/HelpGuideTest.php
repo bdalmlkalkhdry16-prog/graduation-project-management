@@ -34,6 +34,6 @@ class HelpGuideTest extends TestCase
 
         $admin = User::factory()->create(['role' => 'admin']);
         $this->actingAs($admin)->get(route('help'))->assertOk()
-            ->assertSee('👑 المدير')->assertSee('💰 المحاسب')->assertSee('📝 الكنترول')->assertSee('🛎️ موظف البوابة الإلكترونية');
+            ->assertSee('👑 المدير')->assertSee('💰 المحاسب')->assertSee('📝 الكنترول')->assertSee('🛎️ موظف البوابة الإلكترونية')->assertSee('🏛️ الشؤون الأكاديمية');
     }
 }

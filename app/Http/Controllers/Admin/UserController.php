@@ -18,7 +18,7 @@ class UserController extends Controller
     public const PRIMARY_ROLES = ['admin', 'supervisor', 'student', 'faculty', 'staff'];
 
     /** أدوار إضافية يمنحها المدير فوق الدور الرئيسي (حتى للطالب). */
-    public const EXTRA_ROLES = ['media', 'student_affairs', 'accountant', 'control', 'eservices_officer'];
+    public const EXTRA_ROLES = ['media', 'academic_affairs', 'student_affairs', 'accountant', 'control', 'eservices_officer'];
 
     /** users.role القديم (enum: student,supervisor,admin,staff): عضو هيئة التدريس يُخزَّن مشرفًا، والموظف موظفًا (لا مديرًا). */
     public static function legacyRoleFor(string $role): string

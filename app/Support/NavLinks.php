@@ -44,6 +44,10 @@ class NavLinks
         Gate::allows('viewAny', StudentFee::class) ? ['accounting.fees.index', 'fa-cash-register', 'رسوم الطلاب والمدفوعات', 'accounting.fees.*', 'الإدارة المالية'] : null,
         Gate::allows('viewAny', StudentFee::class) ? ['accounting.reports.fees', 'fa-chart-pie', 'تقارير الرسوم', 'accounting.reports.*', 'الإدارة المالية'] : null,
         Gate::allows('viewAny', FeeSchedule::class) ? ['fee-schedules.index', 'fa-tags', 'أسعار الرسوم', 'fee-schedules.*', 'الإدارة المالية'] : null,
+        $has('academic-structure.manage') ? ['academic.courses.index', 'fa-book', 'المقررات', 'academic.courses.*', 'إدارة الهيكل الأكاديمي'] : null,
+        $has('academic-structure.manage') ? ['academic.programs.index', 'fa-sitemap', 'البرامج والخطط الدراسية', 'academic.programs.*', 'إدارة الهيكل الأكاديمي'] : null,
+        $has('academic-structure.manage') ? ['academic.terms.index', 'fa-calendar-check', 'الفصول الدراسية', 'academic.terms.*', 'إدارة الهيكل الأكاديمي'] : null,
+        $has('academic-structure.manage') ? ['academic.sections.index', 'fa-chalkboard', 'الشعب الدراسية', 'academic.sections.*', 'إدارة الهيكل الأكاديمي'] : null,
         Gate::allows('manage', AcademicSetting::class) ? ['academic-settings.edit', 'fa-sliders-h', 'الإعدادات الأكاديمية', 'academic-settings.*', 'إعدادات النظام'] : null,
         ]));
     }

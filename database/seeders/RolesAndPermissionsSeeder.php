@@ -138,6 +138,14 @@ class RolesAndPermissionsSeeder extends Seeder
                     'announcements.manage',
                 ],
             ],
+            // الشؤون الأكاديمية: إدارة المقررات والبرامج والخطط الدراسية والفصول والشعب (دور للمسجّل/عميد الكلية).
+            'academic_affairs' => [
+                'name' => 'الشؤون الأكاديمية',
+                'description' => 'إدارة المقررات والبرامج والمستويات والخطط الدراسية والفصول الدراسية والشعب',
+                'permissions' => [
+                    'academic-structure.manage',
+                ],
+            ],
             // E1 — موظف مخصص للبوابة الإلكترونية: يعالج طلبات الخدمات فقط.
             'eservices_officer' => [
                 'name' => 'موظف البوابة الإلكترونية',
