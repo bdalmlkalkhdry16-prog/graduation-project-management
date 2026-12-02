@@ -54,37 +54,65 @@ class UserController extends Controller
     {
         $query = User::query();
 
-        if ($request->has('role') && $request->role) {
-            if (in_array($request->role, ['student', 'supervisor', 'admin'])) {
-                $query->where('role', $request->role);
-            } else {
-                $query->whereHas('newRoles', function ($q) use ($request) {
-                    $q->where('slug', $request->role);
-                });
-            }
-        }
-
-        if ($request->has('is_active') && $request->is_active !== '') {
-            $query->where('is_active', $request->is_active);
-        }
-
-        if ($request->has('search') && $request->search) {
-            $search = $request->search;
-
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('student_id', 'like', "%{$search}%")
-                    ->orWhere('employee_id', 'like', "%{$search}%");
+        if ($request->filled('role')) {
+            $slug = $request->role;
+            $query->where(function ($q) use ($slug) {
+                $q->whereHas('newRoles', fn ($r) => $r->where('slug', $slug));
+                // مستخدمون قدامى بلا أدوار جديدة: نطابق حقل role القديم
+                if (in_array($slug, ['student', 'supervisor', 'admin', 'staff'], true)) {
+                    $q->orWhere('role', $slug);
+                }
             });
         }
 
-        $users = $query
-            ->with(['specialization', 'newRoles'])
-            ->latest()
-            ->paginate(15);
+        if ($request->filled('is_active')) {
+            $query->where('is_active', (bool) $request->is_active);
+        }
 
-        return view('admin.users.index', compact('users'));
+        // البحث: كل كلمة يجب أن تظهر في (الاسم/البريد/الرقم الجامعي/الوظيفي/الجوال/رقم القيد)، مع تجاهل الفروق بين أ/إ/آ وة/ه وى/ي
+        foreach (preg_split('/\s+/u', trim((string) $request->search), -1, PREG_SPLIT_NO_EMPTY) as $word) {
+            $like = '%'.str_replace(['%', '_'], '', self::normalizeArabic($word)).'%';
+            $norm = fn (string $col) => "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER($col),'أ','ا'),'إ','ا'),'آ','ا'),'ة','ه'),'ى','ي') LIKE ?";
+
+            $query->where(function ($q) use ($like, $norm) {
+                $q->whereRaw($norm('name'), [$like])
+                    ->orWhereRaw($norm('email'), [$like])
+                    ->orWhereRaw($norm("COALESCE(student_id,'')"), [$like])
+                    ->orWhereRaw($norm("COALESCE(employee_id,'')"), [$like])
+                    ->orWhereRaw($norm("COALESCE(phone,'')"), [$like])
+                    ->orWhereHas('studentProfile', fn ($p) => $p->whereRaw($norm('number_student'), [$like]));
+            });
+        }
+
+        match ($request->sort) {
+            'name' => $query->orderBy('name'),
+            'oldest' => $query->oldest(),
+            default => $query->latest(),
+        };
+
+        $users = $query
+            ->with(['specialization', 'newRoles', 'studentProfile'])
+            ->paginate(15)
+            ->withQueryString();
+
+        $stats = [
+            'total' => User::count(),
+            'active' => User::where('is_active', true)->count(),
+            'inactive' => User::where('is_active', false)->count(),
+            'students' => User::whereHas('newRoles', fn ($r) => $r->where('slug', 'student'))->count(),
+            'faculty' => User::whereHas('newRoles', fn ($r) => $r->whereIn('slug', ['faculty', 'supervisor']))->count(),
+        ];
+        $stats['staff'] = max(0, $stats['total'] - $stats['students'] - $stats['faculty']);
+
+        $roles = Role::orderBy('id')->get(['slug', 'name']);
+
+        return view('admin.users.index', compact('users', 'stats', 'roles'));
+    }
+
+    /** يوحّد الحروف العربية المتشابهة لتساوي البحث (يطابق REPLACE في الاستعلام). */
+    private static function normalizeArabic(string $text): string
+    {
+        return mb_strtolower(strtr($text, ['أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا', 'ة' => 'ه', 'ى' => 'ي']));
     }
 
     public function create()
