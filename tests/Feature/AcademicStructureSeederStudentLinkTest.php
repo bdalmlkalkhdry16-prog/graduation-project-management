@@ -22,7 +22,7 @@ class AcademicStructureSeederStudentLinkTest extends TestCase
     /** @test */
     public function it_links_existing_phase2_student_profiles_to_their_matching_program()
     {
-        $specialization = Specialization::factory()->create();
+        $specialization = Specialization::factory()->create(['allows_diploma' => false]);
         $user = User::factory()->student()->create();
 
         // ملف طالب بأسلوب Phase 2 (بدون program_id) — يحاكي بيانات حقيقية سابقة
@@ -46,7 +46,7 @@ class AcademicStructureSeederStudentLinkTest extends TestCase
     /** @test */
     public function it_does_not_overwrite_a_program_already_set_manually()
     {
-        $specializationB = Specialization::factory()->create();
+        $specializationB = Specialization::factory()->create(['allows_diploma' => false]);
         $user = User::factory()->student()->create();
 
         $this->seed(AcademicYearSeeder::class);
@@ -94,7 +94,7 @@ class AcademicStructureSeederStudentLinkTest extends TestCase
     /** @test */
     public function it_still_auto_links_when_the_specialization_has_exactly_one_program()
     {
-        $specialization = Specialization::factory()->create();
+        $specialization = Specialization::factory()->create(['allows_diploma' => false]);
         $program = \App\Models\Program::create(['specialization_id' => $specialization->id, 'level' => 'bachelor']);
 
         $user = User::factory()->student()->create();

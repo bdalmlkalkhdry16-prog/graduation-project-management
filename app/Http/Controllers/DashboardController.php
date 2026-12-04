@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\User;
-use App\Models\College;
 use App\Models\Specialization;
 use App\Models\Idea;
 use App\Models\AcademicYear;
@@ -75,8 +74,6 @@ class DashboardController extends Controller
             // =========================
             // الهيكل الأكاديمي
             // =========================
-
-            'total_colleges' => College::count(),
 
             'total_departments' => Department::count(),
 

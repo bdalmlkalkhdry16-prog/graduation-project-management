@@ -274,7 +274,7 @@ class ProjectController extends Controller
     public function show($id)
     {
         $project = Project::with([
-            'supervisor', 'specialization', 'specialization.department', 'specialization.department.college',
+            'supervisor', 'specialization', 'specialization.department',
             'students', 'files', 'evaluations', 'comments.user'
         ])->findOrFail($id);
 

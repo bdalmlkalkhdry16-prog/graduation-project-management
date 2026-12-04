@@ -42,20 +42,11 @@
                         </select>
                     </div>
                     <div class="col-md-4 mb-3">
-                        <label class="form-label">الكلية</label>
-                        <select name="college_id" class="form-select" id="college">
-                            <option value="">الكل</option>
-                            @foreach($colleges as $college)
-                                <option value="{{ $college->id }}">{{ $college->name_ar }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-md-4 mb-3">
                         <label class="form-label">القسم</label>
                         <select name="department_id" class="form-select" id="department">
                             <option value="">الكل</option>
                             @foreach($departments as $dept)
-                                <option value="{{ $dept->id }}" data-college="{{ $dept->college_id }}">{{ $dept->name_ar }}</option>
+                                <option value="{{ $dept->id }}">{{ $dept->name_ar }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -95,25 +86,9 @@
 
 @push('scripts')
 <script>
-    // Dynamic filtering of departments based on college
-    const collegeSelect = document.getElementById('college');
+    // تصفية التخصصات حسب القسم
     const departmentSelect = document.getElementById('department');
     const specializationSelect = document.getElementById('specialization');
-
-    function filterDepartments() {
-        const collegeId = collegeSelect.value;
-        for (let i = 0; i < departmentSelect.options.length; i++) {
-            const opt = departmentSelect.options[i];
-            const deptCollege = opt.getAttribute('data-college');
-            if (collegeId === '' || deptCollege === collegeId) {
-                opt.style.display = '';
-            } else {
-                opt.style.display = 'none';
-            }
-        }
-        departmentSelect.value = '';
-        filterSpecializations();
-    }
 
     function filterSpecializations() {
         const departmentId = departmentSelect.value;
@@ -129,9 +104,8 @@
         specializationSelect.value = '';
     }
 
-    collegeSelect.addEventListener('change', filterDepartments);
     departmentSelect.addEventListener('change', filterSpecializations);
-    filterDepartments();
+    filterSpecializations();
 </script>
 @endpush
 @endsection

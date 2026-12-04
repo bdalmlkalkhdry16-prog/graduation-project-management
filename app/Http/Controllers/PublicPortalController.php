@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\College;
 use App\Models\Department;
 use App\Models\Program;
 use Illuminate\View\View;
@@ -13,7 +12,7 @@ use Illuminate\View\View;
  * صفحات عامة بلا تسجيل دخول (زائر): معلومات الكلية، الأقسام،
  * التخصصات/البرامج، وتوجيه للقبول عبر بوابة التنسيق الرسمية الخارجية.
  * لا Migrations ولا Models جديدة — يقرأ فقط من الهيكل الأكاديمي
- * الموجود (College/Department/Specialization/Program من Phase 3).
+ * الموجود (Department/Specialization/Program من Phase 3).
  *
  * لا يستخدم Roles & Permissions لأن الزائر بلا تسجيل دخول أصلاً؛
  * لا يوجد شيء لتقييد وصوله إليه.
@@ -28,14 +27,12 @@ class PublicPortalController extends Controller
      */
     public function index(): View
     {
-        $college = College::active()->first();
-
         $departments = Department::active()
             ->withCount(['specializations' => fn ($q) => $q->active()])
             ->orderBy('name_ar')
             ->get();
 
-        return view('portal.home', compact('college', 'departments'));
+        return view('portal.home', compact('departments'));
     }
 
     /**

@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\AcademicTerm;
 use App\Models\AcademicYear;
 use App\Models\Announcement;
-use App\Models\College;
 use App\Models\Course;
 use App\Models\Department;
 use App\Models\Exam;
@@ -46,27 +45,24 @@ class DemoDataSeeder extends Seeder
     private const FIRST = ['محمد', 'أحمد', 'علي', 'عبدالله', 'خالد', 'يوسف', 'إبراهيم', 'عمر', 'سالم', 'ناصر', 'فاطمة', 'عائشة', 'مريم', 'سارة', 'هدى', 'أسماء', 'نور', 'ليلى', 'رنا', 'سعاد'];
     private const LAST = ['الحداد', 'العمراني', 'الشرعبي', 'المقطري', 'الصنعاني', 'الحميري', 'القاضي', 'العولقي', 'البيضاني', 'الذماري', 'الوصابي', 'المخلافي'];
 
-    /** [code, اسم التخصص, القسم, نوع البرنامج, السنوات, [مقررات المستوى 1], [مقررات المستوى 2]] */
+    /** [code, اسم التخصص, القسم, [مقررات المستوى 1], [مقررات المستوى 2]] — البرامج المسموحة من OmranStructureSeeder */
     private const SPECS = [
-        ['PHA', 'الصيدلة', 'health', 'diploma', 2,
+        ['PHA', 'الصيدلة', 'health',
             ['مبادئ علم الصيدلة', 'الكيمياء الصيدلانية', 'علم التشريح', 'المصطلحات الطبية'],
             ['علم الأدوية', 'الصيدلة العملية', 'تحضير الأدوية', 'الصيدلة السريرية']],
-        ['NUR', 'التمريض', 'health', 'diploma', 2,
+        ['NUR', 'التمريض', 'health',
             ['أساسيات التمريض', 'التشريح ووظائف الأعضاء', 'علم الأحياء الدقيقة', 'التغذية العلاجية'],
             ['تمريض الباطنة والجراحة', 'تمريض الأطفال', 'الإسعافات الأولية', 'مهارات التمريض السريرية']],
-        ['MID', 'القبالة', 'health', 'diploma', 2,
+        ['MID', 'القبالة والتوليد', 'health',
             ['أساسيات القبالة', 'تشريح الجهاز التناسلي', 'علم وظائف الأعضاء', 'الصحة الإنجابية'],
             ['رعاية الحمل', 'التوليد الطبيعي', 'رعاية حديثي الولادة', 'التثقيف الصحي']],
-        ['ITE', 'تقنية المعلومات', 'tech', 'bachelor', 4,
+        ['ITE', 'تقنية المعلومات', 'tech',
             ['مقدمة في تقنية المعلومات', 'أساسيات البرمجة', 'الرياضيات المتقطعة', 'مهارات التواصل'],
             ['هياكل البيانات', 'قواعد البيانات', 'شبكات الحاسوب', 'تحليل وتصميم النظم']],
-        ['CSC', 'الحاسوب', 'tech', 'bachelor', 4,
-            ['مدخل إلى علوم الحاسوب', 'البرمجة بلغة C++', 'التفاضل والتكامل', 'الدوائر المنطقية'],
-            ['البرمجة الكائنية', 'تنظيم الحاسوب', 'الخوارزميات', 'نظم التشغيل']],
-        ['GRA', 'الجرافكس', 'tech', 'bachelor', 4,
+        ['GRA', 'الجرافيكس', 'tech',
             ['مبادئ التصميم', 'الرسم الفني', 'برامج التصميم الرقمي', 'نظرية الألوان'],
             ['التصميم الإعلاني', 'الطباعة والإخراج', 'التصوير الرقمي', 'تصميم الهوية البصرية']],
-        ['ACC', 'المحاسبة', 'admin', 'bachelor', 4,
+        ['ACC', 'المحاسبة', 'admin',
             ['مبادئ المحاسبة', 'مبادئ الاقتصاد', 'الرياضيات المالية', 'مبادئ الإدارة'],
             ['المحاسبة المتوسطة', 'محاسبة التكاليف', 'القانون التجاري', 'الإحصاء التطبيقي']],
     ];
@@ -109,7 +105,7 @@ class DemoDataSeeder extends Seeder
             ?? $this->makeUser('demo.admin', 'مدير النظام (عرض)', 'admin', ['admin']);
 
         $staff = $this->makeStaff();
-        $college = College::firstOrCreate(['code' => 'OMRAN'], ['name_ar' => 'كلية المجتمع عمران', 'name_en' => 'Omran Community College', 'is_active' => true]);
+        $this->call(OmranStructureSeeder::class); // الأقسام والتخصصات والبرامج والمستويات (بكالوريوس 4 / دبلوم 3)
         [$yPast, $yNow] = $this->makeYears();
         $terms = $this->makeTerms($yPast, $yNow);
 
@@ -119,17 +115,23 @@ class DemoDataSeeder extends Seeder
         $cohortA = [];
         $cohortB = [];
         $slot = 0;
-        foreach (self::SPECS as $i => [$code, $name, $deptKey, $level, $years, $l1, $l2]) {
-            $spec = $this->makeSpecialization($college, $code, $name, $deptKey, $years);
-            $program = Program::firstOrCreate(['specialization_id' => $spec->id, 'level' => $level], ['total_credit_hours' => $level === 'diploma' ? 24 : null]);
-            $levels = collect(range(1, $years))->mapWithKeys(fn ($n) => [$n => Level::firstOrCreate(['program_id' => $program->id, 'level_number' => $n], ['name' => 'المستوى '.$n])]);
+        foreach (self::SPECS as $i => [$code, $name, $deptKey, $l1, $l2]) {
+            $spec = Specialization::where('code', $code)->firstOrFail();
+            $programs = $spec->programs()->with('levels')->get()->keyBy('level');
+            // الدفعة (أ) في البكالوريوس إن أتيح وإلا الدبلوم؛ الدفعة (ب) في الدبلوم إن أتيح (لعرض النوعين في التخصصات المزدوجة)
+            $primary = $programs['bachelor'] ?? $programs['diploma'];
+            $secondary = $programs['diploma'] ?? $primary;
+            $levelsOf = fn (Program $p) => $p->levels->keyBy('level_number');
+            $levels = $levelsOf($primary);
+            $levelsB = $levelsOf($secondary);
 
-            $c1 = $this->makeCourses($spec, $code, 1, $l1, $levels[1]);
-            $c2 = $this->makeCourses($spec, $code, 2, $l2, $levels[2]);
+            // مقررات المستويين الأول والثاني تُربط بخطة كل برنامج متاح للتخصص
+            $c1 = $this->makeCourses($spec, $code, 1, $l1, $programs->map(fn ($p) => $levelsOf($p)[1])->all());
+            $c2 = $this->makeCourses($spec, $code, 2, $l2, $programs->map(fn ($p) => $levelsOf($p)[2])->all());
 
             $faculty = $this->makeFaculty($spec, $i);
-            $studentsA = $this->makeStudents($spec, $program, $levels[1], 4, 2025, $i, 'A'); // يبدأون بالمستوى 1 ثم يُرقَّون بعد نتائج 2025-2026
-            $studentsB = $this->makeStudents($spec, $program, $levels[1], 4, 2026, $i, 'B');
+            $studentsA = $this->makeStudents($spec, $primary, $levels[1], 4, 2025, $i, 'A'); // يبدأون بالمستوى 1 ثم يُرقَّون بعد نتائج 2025-2026
+            $studentsB = $this->makeStudents($spec, $secondary, $levelsB[1], 4, 2026, $i, 'B');
             $cohortA = array_merge($cohortA, $studentsA);
             $cohortB = array_merge($cohortB, $studentsB);
 
@@ -226,19 +228,14 @@ class DemoDataSeeder extends Seeder
 
     // ---------- الهيكل الأكاديمي ----------
 
-    private function makeSpecialization(College $college, string $code, string $name, string $deptKey, int $years): Specialization
+    /** @param Level[] $levelModels مستوى واحد لكل برنامج متاح للتخصص */
+    private function makeCourses(Specialization $spec, string $code, int $level, array $names, array $levelModels): array
     {
-        [$dcode, $dname] = self::DEPARTMENTS[$deptKey];
-        $dept = Department::firstOrCreate(['code' => $dcode], ['college_id' => $college->id, 'name_ar' => $dname, 'is_active' => true]);
-
-        return Specialization::firstOrCreate(['code' => $code], ['department_id' => $dept->id, 'name_ar' => $name, 'duration_years' => $years, 'is_active' => true]);
-    }
-
-    private function makeCourses(Specialization $spec, string $code, int $level, array $names, Level $levelModel): array
-    {
-        return collect($names)->map(function ($n, $k) use ($spec, $code, $level, $levelModel) {
+        return collect($names)->map(function ($n, $k) use ($spec, $code, $level, $levelModels) {
             $course = Course::firstOrCreate(['code' => $code.$level.'0'.($k + 1)], ['specialization_id' => $spec->id, 'name_ar' => $n, 'credit_hours' => $k % 2 === 0 ? 3 : 2]);
-            StudyPlan::firstOrCreate(['level_id' => $levelModel->id, 'course_id' => $course->id], ['is_mandatory' => true]);
+            foreach ($levelModels as $levelModel) {
+                StudyPlan::firstOrCreate(['level_id' => $levelModel->id, 'course_id' => $course->id], ['is_mandatory' => true]);
+            }
 
             return $course;
         })->all();

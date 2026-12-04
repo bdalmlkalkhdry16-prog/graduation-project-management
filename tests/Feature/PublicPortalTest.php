@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\College;
 use App\Models\Department;
 use App\Models\Level;
 use App\Models\Program;
@@ -21,14 +20,11 @@ class PublicPortalTest extends TestCase
     /** @test */
     public function the_portal_home_page_is_publicly_accessible_and_shows_active_departments()
     {
-        $college = College::factory()->create(['name_ar' => 'كلية المجتمع عمران', 'name_en' => null]);
         $activeDept = Department::factory()->create([
-            'college_id' => $college->id,
             'name_ar' => 'قسم تقنية المعلومات', 'name_en' => null,
             'is_active' => true,
         ]);
         $inactiveDept = Department::factory()->create([
-            'college_id' => $college->id,
             'name_ar' => 'قسم مُعطَّل', 'name_en' => null,
             'is_active' => false,
         ]);

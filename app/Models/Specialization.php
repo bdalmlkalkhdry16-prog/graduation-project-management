@@ -16,13 +16,41 @@ class Specialization extends Model
         'code',
         'description',
         'duration_years',
+        'allows_bachelor',
+        'allows_diploma',
         'is_active',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
         'duration_years' => 'integer',
+        'allows_bachelor' => 'boolean',
+        'allows_diploma' => 'boolean',
     ];
+
+    /** أنواع البرامج المسموحة لهذا التخصص (bachelor/diploma). */
+    public function allowedLevels(): array
+    {
+        return array_values(array_filter([
+            $this->allows_bachelor ? 'bachelor' : null,
+            $this->allows_diploma ? 'diploma' : null,
+        ]));
+    }
+
+    public function allowsLevel(string $level): bool
+    {
+        return in_array($level, $this->allowedLevels(), true);
+    }
+
+    /** وصف مختصر: «بكالوريوس 4 سنوات / دبلوم 3 سنوات». */
+    public function programTypesLabel(): string
+    {
+        $labels = ['bachelor' => 'بكالوريوس', 'diploma' => 'دبلوم'];
+
+        return collect($this->allowedLevels())
+            ->map(fn ($l) => $labels[$l].' '.Program::YEARS[$l].' سنوات')
+            ->implode(' / ');
+    }
 
     /**
      * العلاقة مع القسم

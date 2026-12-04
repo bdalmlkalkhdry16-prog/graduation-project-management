@@ -576,16 +576,6 @@ Route::middleware(['auth', 'admin'])
         )->name('users.toggle-status');
 
 
-        Route::resource(
-            'colleges',
-            \App\Http\Controllers\Admin\CollegeController::class
-        );
-
-        Route::post(
-            'colleges/{college}/toggle-status',
-            [\App\Http\Controllers\Admin\CollegeController::class, 'toggleStatus']
-        )->name('colleges.toggle-status');
-
 
         Route::resource(
             'departments',
@@ -646,26 +636,6 @@ Route::middleware('auth')
     ->prefix('api')
     ->name('api.')
     ->group(function () {
-
-        Route::get(
-            'colleges/{college}/departments',
-            function ($collegeId) {
-
-                return response()->json(
-                    \App\Models\Department::where(
-                        'college_id',
-                        $collegeId
-                    )
-                        ->where('is_active', true)
-                        ->get([
-                            'id',
-                            'name_ar',
-                            'name_en'
-                        ])
-                );
-            }
-        )->name('colleges.departments');
-
 
         Route::get(
             'departments/{department}/specializations',

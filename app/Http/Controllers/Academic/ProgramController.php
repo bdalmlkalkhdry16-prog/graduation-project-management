@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Academic;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;
+use App\Models\Level;
 use App\Models\Program;
 use App\Models\Specialization;
 use Illuminate\Http\RedirectResponse;
@@ -31,7 +32,12 @@ class ProgramController extends Controller
     {
         $program = Program::create($this->validated($request));
 
-        return redirect()->route('academic.programs.show', $program)->with('success', 'تم إنشاء البرنامج. أضف المستويات ثم مقررات الخطة.');
+        // المستويات تُنشأ تلقائيًا حسب نوع البرنامج: دبلوم 3، بكالوريوس 4.
+        foreach (range(1, $program->durationYears()) as $n) {
+            Level::firstOrCreate(['program_id' => $program->id, 'level_number' => $n], ['name' => 'المستوى '.$n]);
+        }
+
+        return redirect()->route('academic.programs.show', $program)->with('success', 'تم إنشاء البرنامج بمستوياته. أضف مقررات الخطة لكل مستوى.');
     }
 
     /** صفحة البرنامج: المستويات والخطة الدراسية لكل مستوى. */
@@ -85,6 +91,11 @@ class ProgramController extends Controller
             'level' => ['required', Rule::in(array_keys(self::LEVELS))],
             'total_credit_hours' => ['nullable', 'integer', 'min:1', 'max:400'],
         ]);
+
+        $spec = Specialization::findOrFail($data['specialization_id']);
+        if (! $spec->allowsLevel($data['level'])) {
+            abort(back()->withInput()->withErrors(['level' => 'هذا التخصص لا يتيح هذا النوع من البرامج (المتاح: '.$spec->programTypesLabel().').']));
+        }
 
         $exists = Program::where('specialization_id', $data['specialization_id'])->where('level', $data['level'])
             ->when($program, fn ($q) => $q->where('id', '!=', $program->id))->exists();

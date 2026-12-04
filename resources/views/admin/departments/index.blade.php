@@ -14,18 +14,7 @@
         <div class="card mb-4">
             <div class="card-body">
                 <form method="GET" class="row g-3">
-                    <div class="col-md-4">
-                        <label class="form-label">الكلية</label>
-                        <select name="college_id" class="form-select">
-                            <option value="">الكل</option>
-                            @foreach($colleges as $college)
-                                <option value="{{ $college->id }}" {{ request('college_id') == $college->id ? 'selected' : '' }}>
-                                    {{ $college->name_ar }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-md-5">
+                    <div class="col-md-9">
                         <label class="form-label">بحث</label>
                         <input type="text" name="search" class="form-control" placeholder="اسم القسم أو الكود..." value="{{ request('search') }}">
                     </div>
@@ -45,7 +34,6 @@
                         <th>#</th>
                         <th>اسم القسم (عربي)</th>
                         <th>اسم القسم (إنجليزي)</th>
-                        <th>الكلية</th>
                         <th>الكود</th>
                         <th>الحالة</th>
                         <th>الإجراءات</th>
@@ -56,7 +44,6 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $dept->name_ar }}</td>
                                 <td>{{ $dept->name_en ?? '-' }}</td>
-                                <td>{{ $dept->college->name_ar ?? '-' }}</td>
                                 <td>{{ $dept->code ?? '-' }}</td>
                                 <td>
                                     @if($dept->is_active)

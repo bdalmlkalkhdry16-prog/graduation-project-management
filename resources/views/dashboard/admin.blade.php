@@ -100,15 +100,15 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <div>
-                            <h6 class="text-muted">الكليات</h6>
-                            <h3>{{ number_format($stats['total_colleges']) }}</h3>
+                            <h6 class="text-muted">البرامج الدراسية</h6>
+                            <h3>{{ number_format(\App\Models\Program::count()) }}</h3>
                         </div>
                         <i class="fas fa-university fa-2x text-primary"></i>
                     </div>
 
-                    <a href="{{ route('admin.colleges.index') }}"
+                    <a href="{{ route('academic.programs.index') }}"
                        class="btn btn-outline-primary btn-sm mt-3">
-                        إدارة الكليات
+                        إدارة البرامج
                     </a>
                 </div>
             </div>
@@ -478,10 +478,10 @@
                     </h5>
 
                     <p class="text-muted">
-                        إدارة الكليات والأقسام والتخصصات والسنوات الأكاديمية.
+                        إدارة الأقسام والتخصصات والبرامج (بكالوريوس/دبلوم) والسنوات الأكاديمية.
                     </p>
 
-                    <a href="{{ route('admin.colleges.index') }}"
+                    <a href="{{ route('admin.departments.index') }}"
                        class="btn btn-primary">
                         إدارة الهيكل
                     </a>

@@ -8,6 +8,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Program extends Model
 {
+    /** مدة الدراسة بالمستويات (سنوات): الدبلوم 3، البكالوريوس 4. */
+    public const YEARS = ['diploma' => 3, 'bachelor' => 4];
+
+    public function durationYears(): int
+    {
+        return self::YEARS[$this->level] ?? 4;
+    }
+
     protected $fillable = [
         'specialization_id',
         'level',

@@ -1,16 +1,3 @@
-<div class="mb-3">
-    <label class="form-label">الكلية <span class="text-danger">*</span></label>
-    <select name="college_id" class="form-select @error('college_id') is-invalid @enderror" required>
-        <option value="">اختر الكلية</option>
-        @foreach($colleges as $college)
-            <option value="{{ $college->id }}" {{ old('college_id', $department->college_id ?? '') == $college->id ? 'selected' : '' }}>
-                {{ $college->name_ar }}
-            </option>
-        @endforeach
-    </select>
-    @error('college_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
-</div>
-
 <div class="row">
     <div class="col-md-6 mb-3">
         <label class="form-label">اسم القسم (عربي) <span class="text-danger">*</span></label>

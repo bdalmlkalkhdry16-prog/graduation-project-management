@@ -125,7 +125,11 @@ class AcademicStructureManagementTest extends TestCase
         $this->post(route('academic.programs.store'), ['specialization_id' => $spec->id, 'level' => 'diploma'])->assertSessionHasErrors('level');
         $this->assertSame(1, Program::where('specialization_id', $spec->id)->count());
 
+        // المستويات تُنشأ تلقائيًا: دبلوم = 3
+        $this->assertSame(3, $p->levels()->count());
         $this->get(route('academic.programs.show', $p))->assertOk();
+        $this->delete(route('academic.programs.destroy', $p))->assertSessionHasErrors('program'); // له مستويات
+        $p->levels()->delete();
         $this->delete(route('academic.programs.destroy', $p))->assertRedirect(route('academic.programs.index'));
         $this->assertNull(Program::find($p->id));
     }
@@ -276,5 +280,30 @@ class AcademicStructureManagementTest extends TestCase
         $affairs = $this->staffWith('student_affairs');
         $this->actingAs($affairs)->post(route('staff.enrollments.store', $section), ['student_profile_id' => $student->id])->assertSessionHasNoErrors();
         $this->assertDatabaseHas('enrollments', ['student_profile_id' => $student->id, 'section_id' => $section->id]);
+    }
+
+    public function test_program_type_must_be_allowed_for_the_specialization_and_levels_follow_type(): void
+    {
+        $this->actingAs($this->admin());
+        $health = Specialization::factory()->create(['allows_bachelor' => false, 'allows_diploma' => true]);
+        $dual = Specialization::factory()->create(['allows_bachelor' => true, 'allows_diploma' => true]);
+
+        $this->post(route('academic.programs.store'), ['specialization_id' => $health->id, 'level' => 'bachelor'])->assertSessionHasErrors('level');
+        $this->assertSame(0, Program::where('specialization_id', $health->id)->count());
+
+        $this->post(route('academic.programs.store'), ['specialization_id' => $dual->id, 'level' => 'bachelor'])->assertRedirect();
+        $this->assertSame(4, Program::where('specialization_id', $dual->id)->where('level', 'bachelor')->firstOrFail()->levels()->count());
+    }
+
+    public function test_admin_can_set_allowed_program_types_on_a_specialization(): void
+    {
+        $this->actingAs($this->admin());
+        $dept = \App\Models\Department::factory()->create();
+
+        $this->post(route('admin.specializations.store'), ['name_ar' => 'القبالة والتوليد', 'department_id' => $dept->id, 'allows_diploma' => 1])->assertSessionHasNoErrors();
+        $spec = Specialization::where('name_ar', 'القبالة والتوليد')->firstOrFail();
+        $this->assertSame(['diploma'], $spec->allowedLevels());
+
+        $this->post(route('admin.specializations.store'), ['name_ar' => 'بلا نوع', 'department_id' => $dept->id])->assertSessionHasErrors();
     }
 }

@@ -12,9 +12,8 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            CollegeSeeder::class,
-            DepartmentSeeder::class,
-            SpecializationSeeder::class,
+            // هيكل كلية المجتمع عمران (أقسام/تخصصات/برامج/مستويات) — كلية مستقلة بلا كليات فرعية
+            OmranStructureSeeder::class,
             UserSeeder::class,
             ProjectSeeder::class,
             EvaluationSeeder::class,

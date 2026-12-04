@@ -24,14 +24,19 @@ class DemoDataSeederTest extends TestCase
     {
         $this->seed(DemoDataSeeder::class);
 
-        $this->assertSame(56, StudentProfile::count());
-        $this->assertSame(7, \App\Models\Specialization::count());
+        $this->assertSame(48, StudentProfile::count());
+        $this->assertSame(6, \App\Models\Specialization::count());
         $this->assertSame(3, \App\Models\Department::count());
-        $this->assertSame(7, \App\Models\FacultyProfile::count());
-        $this->assertSame(7 * 8, \App\Models\Course::count());
-        $this->assertSame(7 * 8, \App\Models\StudyPlan::count());
-        // 7 تخصصات × (4 شعب 2025-26 + 2 + 2 للفصل الحالي)
-        $this->assertSame(7 * 8, Section::count());
+        $this->assertSame(6, \App\Models\FacultyProfile::count());
+        $this->assertSame(6 * 8, \App\Models\Course::count());
+        // التخصصات المزدوجة (3) لها برنامجان، والصحية (3) برنامج دبلوم واحد
+        $this->assertSame(3 * 8 + 3 * 8 * 2, \App\Models\StudyPlan::count());
+        // 6 تخصصات × (4 شعب 2025-26 + 2 + 2 للفصل الحالي)
+        $this->assertSame(6 * 8, Section::count());
+        // البرامج: صحية دبلوم فقط، والمحاسبة/تقنية المعلومات/الجرافيكس بكالوريوس ودبلوم
+        $this->assertSame(['diploma'], \App\Models\Program::whereHas('specialization', fn ($q) => $q->whereIn('code', ['PHA', 'NUR', 'MID']))->pluck('level')->unique()->values()->all());
+        $this->assertSame(9, \App\Models\Program::count());
+        $this->assertSame(3 * 4 + 6 * 3, \App\Models\Level::count());
         $this->assertSame(4, \App\Models\Announcement::count());
         $this->assertGreaterThan(0, Exam::where('result_status', Exam::STATUS_PUBLISHED)->count());
         foreach ([Exam::STATUS_DRAFT, Exam::STATUS_SUBMITTED, Exam::STATUS_APPROVED] as $st) {

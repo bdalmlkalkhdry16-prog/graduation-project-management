@@ -10,7 +10,6 @@ class Department extends Model
     use HasFactory;
 
     protected $fillable = [
-        'college_id',
         'name_ar',
         'name_en',
         'code',
@@ -21,14 +20,6 @@ class Department extends Model
     protected $casts = [
         'is_active' => 'boolean',
     ];
-
-    /**
-     * العلاقة مع الكلية
-     */
-    public function college()
-    {
-        return $this->belongsTo(College::class);
-    }
 
     /**
      * العلاقة مع التخصصات

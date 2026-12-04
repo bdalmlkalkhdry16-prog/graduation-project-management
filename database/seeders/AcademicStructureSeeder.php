@@ -17,11 +17,9 @@ use Illuminate\Database\Seeder;
 /**
  * Phase 3 — Academic Structure.
  *
- * بيانات توضيحية/تجريبية فقط، بنفس روح ProjectSeeder/EvaluationSeeder
- * القديمين. مبنية فوق الأقسام والتخصصات التجريبية الموجودة أصلاً
- * (18 تخصصًا من SpecializationSeeder) — وهي بيانات عامة (هندسة/تقنية
- * معلومات/إدارة أعمال...) وليست بيانات كلية المجتمع عمران الحقيقية.
- * ملاحظة مهمة لصاحب المشروع في نهاية تقرير المرحلة حول هذه النقطة.
+ * يُنشئ الفصول الدراسية للسنة النشطة، والبرامج/المستويات لأي تخصص ينقصه ذلك
+ * (بكالوريوس 4 مستويات / دبلوم 3 حسب ما يسمح به التخصص)، ويربط ملفات
+ * الطلاب القديمة ببرامجها. الهيكل الحقيقي للكلية في OmranStructureSeeder.
  *
  * Idempotent بالكامل (updateOrCreate / firstOrCreate).
  */
@@ -46,52 +44,18 @@ class AcademicStructureSeeder extends Seeder
             'semester' => 'second',
         ]);
 
-        $demoFaculty = User::where('role', 'supervisor')->first()?->facultyProfile;
+        // البرامج والمستويات: لكل تخصص برامجه المسموحة (بكالوريوس 4 / دبلوم 3).
+        // لا مقررات تجريبية هنا؛ المقررات الحقيقية تُضاف من إدارة الهيكل الأكاديمي.
+        Specialization::all()->each(function (Specialization $specialization) {
+            foreach ($specialization->allowedLevels() ?: ['bachelor'] as $type) {
+                $program = Program::firstOrCreate(['specialization_id' => $specialization->id, 'level' => $type]);
 
-        Specialization::all()->each(function (Specialization $specialization) use ($firstTerm, $demoFaculty) {
-            // كل التخصصات التجريبية الحالية duration_years = 4 → بكالوريوس.
-            // إصلاح معماري بعد مراجعة Phase 3: المطابقة على
-            // specialization_id فقط كانت تصطدم ببرنامج آخر (دبلوم) قد
-            // يكون موجودًا لنفس التخصص بعد السماح بأكثر من برنامج له.
-            // المطابقة الآن على (specialization_id + level) معًا.
-            $program = Program::updateOrCreate(
-                ['specialization_id' => $specialization->id, 'level' => 'bachelor'],
-                ['total_credit_hours' => $specialization->duration_years * 33]
-            );
-
-            for ($levelNumber = 1; $levelNumber <= $specialization->duration_years; $levelNumber++) {
-                Level::firstOrCreate(
-                    ['program_id' => $program->id, 'level_number' => $levelNumber],
-                    ['name' => "المستوى {$levelNumber}"]
-                );
-            }
-
-            $firstLevel = $program->levels()->where('level_number', 1)->first();
-
-            // مقررين تجريبيين فقط لكل تخصص، مرتبطين بالمستوى الأول
-            foreach ([1, 2] as $i) {
-                $course = Course::firstOrCreate(
-                    ['code' => "{$specialization->code}10{$i}"],
-                    [
-                        'specialization_id' => $specialization->id,
-                        'name_ar' => "مقرر تجريبي {$i} - {$specialization->name_ar}",
-                        'credit_hours' => 3,
-                    ]
-                );
-
-                StudyPlan::firstOrCreate([
-                    'level_id' => $firstLevel->id,
-                    'course_id' => $course->id,
-                ], ['is_mandatory' => true]);
-
-                Section::firstOrCreate([
-                    'course_id' => $course->id,
-                    'academic_term_id' => $firstTerm->id,
-                    'code' => 'أ',
-                ], [
-                    'faculty_profile_id' => $demoFaculty?->id,
-                    'capacity' => 30,
-                ]);
+                foreach (range(1, Program::YEARS[$type]) as $levelNumber) {
+                    Level::firstOrCreate(
+                        ['program_id' => $program->id, 'level_number' => $levelNumber],
+                        ['name' => "المستوى {$levelNumber}"]
+                    );
+                }
             }
         });
 

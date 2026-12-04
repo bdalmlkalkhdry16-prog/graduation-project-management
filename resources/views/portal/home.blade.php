@@ -6,11 +6,8 @@
 
     <section class="bg-indigo-700 text-white rounded-2xl px-8 py-16 text-center mb-12">
         <h1 class="text-3xl md:text-4xl font-bold mb-4">
-            {{ $college->name ?? 'كلية المجتمع عمران' }}
+            كلية المجتمع عمران
         </h1>
-        @if ($college?->description)
-            <p class="text-indigo-100 max-w-2xl mx-auto">{{ $college->description }}</p>
-        @endif
         <a href="{{ route('portal.admission') }}"
            class="inline-block mt-6 bg-white text-indigo-700 font-bold px-6 py-3 rounded-full hover:bg-indigo-50 transition">
             القبول والتسجيل

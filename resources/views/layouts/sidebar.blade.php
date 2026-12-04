@@ -13,7 +13,6 @@
         // 1) الهيكل الأكاديمي (المدير)
         if ($user->isAdmin()) {
             $add('إدارة الهيكل الأكاديمي', 'fa-layer-group', [
-                $r('admin.colleges.index', 'fa-university', 'الكليات', 'admin.colleges.*'),
                 $r('admin.departments.index', 'fa-building', 'الأقسام', 'admin.departments.*'),
                 $r('admin.specializations.index', 'fa-graduation-cap', 'التخصصات', 'admin.specializations.*'),
                 $r('admin.academic-years.index', 'fa-calendar-alt', 'السنوات الأكاديمية', 'admin.academic-years.*'),
