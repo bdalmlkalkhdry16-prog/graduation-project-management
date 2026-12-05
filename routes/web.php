@@ -1026,6 +1026,9 @@ Route::middleware(['auth', 'permission:academic-structure.manage'])->prefix('aca
     Route::post('levels/{level}/plan', [\App\Http\Controllers\Academic\StudyPlanController::class, 'store'])->name('plan.store');
     Route::put('study-plans/{studyPlan}', [\App\Http\Controllers\Academic\StudyPlanController::class, 'update'])->name('plan.update');
     Route::delete('study-plans/{studyPlan}', [\App\Http\Controllers\Academic\StudyPlanController::class, 'destroy'])->name('plan.destroy');
+    Route::get('plan-import', [\App\Http\Controllers\Academic\PlanImportController::class, 'create'])->name('import.create');
+    Route::get('plan-import/template', [\App\Http\Controllers\Academic\PlanImportController::class, 'template'])->name('import.template');
+    Route::post('plan-import', [\App\Http\Controllers\Academic\PlanImportController::class, 'store'])->name('import.store');
     Route::resource('terms', \App\Http\Controllers\Academic\TermController::class)->except('show');
     Route::resource('sections', \App\Http\Controllers\Academic\SectionController::class)->except('show');
 });
