@@ -4,28 +4,22 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
+/**
+ * البيانات الأساسية المنظمة لكلية المجتمع عمران (بلا بيانات تجريبية):
+ * الأدوار والصلاحيات ← مدير النظام ← السنة والفصول ← الأقسام والتخصصات والبرامج والمستويات.
+ * للعرض التجريبي فقط شغّل يدويًا: php artisan db:seed --class=DemoDataSeeder
+ */
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
         $this->call([
-            // هيكل كلية المجتمع عمران (أقسام/تخصصات/برامج/مستويات) — كلية مستقلة بلا كليات فرعية
-            OmranStructureSeeder::class,
-            UserSeeder::class,
-            ProjectSeeder::class,
-            EvaluationSeeder::class,
-            // Phase 1 — Roles & Permissions (إضافة جديدة، بعد UserSeeder لأنها تعتمد عليه)
             RolesAndPermissionsSeeder::class,
-            LegacyUserRolesDataSeeder::class,
-            // Phase 2 — Student/Faculty/Staff Central Profiles (تعتمد على Phase 1)
-            LegacyStudentProfileDataSeeder::class,
-            LegacyFacultyProfileDataSeeder::class,
-            // Phase 3 — Academic Structure (تعتمد على Phase 2)
+            AdminUserSeeder::class,
+            LegacyUserRolesDataSeeder::class, // يربط المدير بدوره
             AcademicYearSeeder::class,
-            AcademicStructureSeeder::class,
+            OmranStructureSeeder::class,
+            AcademicStructureSeeder::class,   // الفصول الدراسية للسنة النشطة
         ]);
     }
 }
