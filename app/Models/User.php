@@ -242,4 +242,9 @@ class User extends Authenticatable
     {
         return $this->hasOne(StaffProfile::class);
     }
+
+    public function employeeRecord()
+    {
+        return $this->hasOne(EmployeeRecord::class);
+    }
 }

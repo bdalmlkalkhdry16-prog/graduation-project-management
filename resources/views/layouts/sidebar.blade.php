@@ -23,7 +23,7 @@
         foreach (\App\Support\NavLinks::academic($user) as [$route, $icon, $label, $pattern, $grp]) {
             $groupIcons = [
                 'إدارة الهيكل الأكاديمي' => 'fa-layer-group', 'الشؤون الأكاديمية' => 'fa-book-reader', 'شؤون الطلاب' => 'fa-users', 'الجداول الدراسية' => 'fa-calendar-week',
-                'الاختبارات والنتائج' => 'fa-clipboard-list', 'الخدمات الإلكترونية' => 'fa-th-large', 'الإدارة المالية' => 'fa-coins',
+                'الاختبارات والنتائج' => 'fa-clipboard-list', 'الخدمات الإلكترونية' => 'fa-th-large', 'الإدارة المالية' => 'fa-coins', 'الموارد البشرية' => 'fa-user-tie',
                 'التقارير والإحصائيات' => 'fa-chart-bar', 'إعدادات النظام' => 'fa-cog',
             ];
             $add($grp, $groupIcons[$grp] ?? 'fa-folder', [[$route, $icon, $label, $pattern]]);
@@ -65,7 +65,7 @@
         $add('الإعلانات', 'fa-bullhorn', $annItems);
 
         $order = ['إدارة الهيكل الأكاديمي', 'شؤون الطلاب', 'الشؤون الأكاديمية', 'الجداول الدراسية', 'الاختبارات والنتائج',
-            'الخدمات الإلكترونية', 'الإدارة المالية', 'مشاريع التخرج', 'الإعلانات', 'التقارير والإحصائيات', 'إعدادات النظام'];
+            'الخدمات الإلكترونية', 'الإدارة المالية', 'الموارد البشرية', 'مشاريع التخرج', 'الإعلانات', 'التقارير والإحصائيات', 'إعدادات النظام'];
         $ordered = [];
         foreach ($order as $t) { if (isset($groups[$t])) $ordered[$t] = $groups[$t]; }
         foreach ($groups as $t => $g) { $ordered[$t] ??= $g; }

@@ -1033,6 +1033,15 @@ Route::middleware(['auth', 'permission:academic-structure.manage'])->prefix('aca
     Route::resource('sections', \App\Http\Controllers\Academic\SectionController::class)->except('show');
 });
 
+// الموارد البشرية: ملفات الموظفين والمسميات الوظيفية.
+Route::middleware(['auth', 'permission:hr.manage'])->prefix('hr')->name('hr.')->group(function () {
+    Route::get('employees', [\App\Http\Controllers\Hr\EmployeeController::class, 'index'])->name('employees.index');
+    Route::get('employees/{user}', [\App\Http\Controllers\Hr\EmployeeController::class, 'show'])->name('employees.show');
+    Route::get('employees/{user}/edit', [\App\Http\Controllers\Hr\EmployeeController::class, 'edit'])->name('employees.edit');
+    Route::put('employees/{user}', [\App\Http\Controllers\Hr\EmployeeController::class, 'update'])->name('employees.update');
+    Route::resource('jobs', \App\Http\Controllers\Hr\JobTitleController::class)->except('show')->parameters(['jobs' => 'job']);
+});
+
 Route::fallback(function () {
     return response()->view('errors.404', [], 404);
 });

@@ -49,6 +49,8 @@ class NavLinks
         $has('academic-structure.manage') ? ['academic.import.create', 'fa-file-import', 'استيراد المقررات والخطط', 'academic.import.*', 'إدارة الهيكل الأكاديمي'] : null,
         $has('academic-structure.manage') ? ['academic.terms.index', 'fa-calendar-check', 'الفصول الدراسية', 'academic.terms.*', 'إدارة الهيكل الأكاديمي'] : null,
         $has('academic-structure.manage') ? ['academic.sections.index', 'fa-chalkboard', 'الشعب الدراسية', 'academic.sections.*', 'إدارة الهيكل الأكاديمي'] : null,
+        $has('hr.manage') ? ['hr.employees.index', 'fa-id-card', 'ملفات الموظفين', 'hr.employees.*', 'الموارد البشرية'] : null,
+        $has('hr.manage') ? ['hr.jobs.index', 'fa-briefcase', 'المسميات الوظيفية', 'hr.jobs.*', 'الموارد البشرية'] : null,
         Gate::allows('manage', AcademicSetting::class) ? ['academic-settings.edit', 'fa-sliders-h', 'الإعدادات الأكاديمية', 'academic-settings.*', 'إعدادات النظام'] : null,
         ]));
     }

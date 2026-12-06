@@ -31,6 +31,7 @@ class RoleCrawlTest extends TestCase
             'eservices_officer' => ['eservices_officer', 'staff'],
             'media' => ['media', 'student'],
             'academic_affairs' => ['academic_affairs', 'staff'],
+            'hr_officer' => ['hr_officer', 'staff'],
         ];
     }
 
