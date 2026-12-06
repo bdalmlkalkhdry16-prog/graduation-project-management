@@ -1040,6 +1040,19 @@ Route::middleware(['auth', 'permission:hr.manage'])->prefix('hr')->name('hr.')->
     Route::get('employees/{user}/edit', [\App\Http\Controllers\Hr\EmployeeController::class, 'edit'])->name('employees.edit');
     Route::put('employees/{user}', [\App\Http\Controllers\Hr\EmployeeController::class, 'update'])->name('employees.update');
     Route::resource('jobs', \App\Http\Controllers\Hr\JobTitleController::class)->except('show')->parameters(['jobs' => 'job']);
+    Route::resource('leave-types', \App\Http\Controllers\Hr\LeaveTypeController::class)->except('show')->parameters(['leave-types' => 'leaveType']);
+    Route::get('leaves', [\App\Http\Controllers\Hr\LeaveManagementController::class, 'index'])->name('leaves.index');
+    Route::post('leaves/{leave}/decide', [\App\Http\Controllers\Hr\LeaveManagementController::class, 'decide'])->name('leaves.decide');
+    Route::get('attendance', [\App\Http\Controllers\Hr\StaffAttendanceController::class, 'sheet'])->name('attendance.sheet');
+    Route::post('attendance', [\App\Http\Controllers\Hr\StaffAttendanceController::class, 'save'])->name('attendance.save');
+    Route::get('attendance/report', [\App\Http\Controllers\Hr\StaffAttendanceController::class, 'report'])->name('attendance.report');
+});
+
+// إجازات الموظف نفسه.
+Route::middleware(['auth', 'employee'])->prefix('my/leaves')->name('hr.my-leaves.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\Hr\MyLeaveController::class, 'index'])->name('index');
+    Route::post('/', [\App\Http\Controllers\Hr\MyLeaveController::class, 'store'])->name('store');
+    Route::post('{leave}/cancel', [\App\Http\Controllers\Hr\MyLeaveController::class, 'cancel'])->name('cancel');
 });
 
 Route::fallback(function () {

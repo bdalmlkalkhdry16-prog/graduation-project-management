@@ -51,6 +51,10 @@ class NavLinks
         $has('academic-structure.manage') ? ['academic.sections.index', 'fa-chalkboard', 'الشعب الدراسية', 'academic.sections.*', 'إدارة الهيكل الأكاديمي'] : null,
         $has('hr.manage') ? ['hr.employees.index', 'fa-id-card', 'ملفات الموظفين', 'hr.employees.*', 'الموارد البشرية'] : null,
         $has('hr.manage') ? ['hr.jobs.index', 'fa-briefcase', 'المسميات الوظيفية', 'hr.jobs.*', 'الموارد البشرية'] : null,
+        $has('hr.manage') ? ['hr.leaves.index', 'fa-umbrella-beach', 'طلبات الإجازات', 'hr.leaves.*', 'الموارد البشرية'] : null,
+        $has('hr.manage') ? ['hr.leave-types.index', 'fa-list-alt', 'أنواع الإجازات', 'hr.leave-types.*', 'الموارد البشرية'] : null,
+        $has('hr.manage') ? ['hr.attendance.sheet', 'fa-user-clock', 'حضور الموظفين', 'hr.attendance.*', 'الموارد البشرية'] : null,
+        $u->role !== 'student' ? ['hr.my-leaves.index', 'fa-umbrella-beach', 'إجازاتي', 'hr.my-leaves.*', 'الموارد البشرية'] : null,
         Gate::allows('manage', AcademicSetting::class) ? ['academic-settings.edit', 'fa-sliders-h', 'الإعدادات الأكاديمية', 'academic-settings.*', 'إعدادات النظام'] : null,
         ]));
     }

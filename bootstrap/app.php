@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'supervisor' => \App\Http\Middleware\SupervisorMiddleware::class,
             'student' => \App\Http\Middleware\StudentMiddleware::class,
             'project.module' => \App\Http\Middleware\ProjectModuleAccess::class,
+            'employee' => \App\Http\Middleware\EnsureEmployee::class,
             // Phase 1 — Roles & Permissions: مُسجَّل فقط، غير مستخدَم في أي Route حالي.
             'permission' => \App\Http\Middleware\CheckPermission::class,
         ]);

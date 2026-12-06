@@ -136,11 +136,19 @@
     </div></div>
     @endif
 
+    @if ($sections['faculty'] || $sections['staff'] || $sections['student_affairs'] || $sections['accountant'] || $sections['control'] || $sections['eservices_officer'] || $sections['academic_affairs'] || $sections['hr_officer'])
+    <div class="card mb-4"><div class="card-header"><h5 class="mb-0">🌴 إجازاتي (للموظفين وأعضاء هيئة التدريس)</h5></div><div class="card-body">
+        <ul class="mb-0"><li>من «إجازاتي» اطّلع على رصيدك المتبقي وقدّم طلب إجازة بالنوع والتواريخ؛ يمكنك إلغاء الطلب قبل البت فيه.</li></ul>
+    </div></div>
+    @endif
+
     @if ($show('hr_officer'))
     <div class="card mb-4"><div class="card-header"><h5 class="mb-0">🧑‍💼 الموارد البشرية</h5></div><div class="card-body">
         <ul class="mb-0">
             <li><strong>ملفات الموظفين:</strong> قائمة بكل الموظفين وأعضاء هيئة التدريس مع بحث وتصفية بالقسم والمسمى والحالة؛ أنشئ أو عدّل الملف الوظيفي (المسمى، القسم، نوع التوظيف، تاريخ التعيين، الحالة، المؤهل).</li>
             <li><strong>المسميات الوظيفية:</strong> أضف المسميات (أكاديمية/إدارية) وعطّل ما لا يُستخدم؛ لا يُحذف مسمى مرتبط بموظفين.</li>
+            <li><strong>الإجازات:</strong> عرّف أنواع الإجازات وأرصدتها السنوية، ثم اعتمد أو ارفض طلبات الموظفين (الرفض يتطلب ملاحظة)؛ لا يُعتمد طلب يتجاوز الرصيد.</li>
+            <li><strong>حضور الموظفين:</strong> سجّل يوميًا (حاضر/غائب/متأخر/إجازة) لأصحاب الملفات على رأس العمل، وراجع التقرير الشهري.</li>
             <li><strong>انتهاء الخدمة:</strong> عند اختيار «منتهي الخدمة» يلزم تاريخ الانتهاء.</li>
             <li>هذا الدور لا يمنح أي صلاحية أخرى، ولا يشمل ملفات الطلاب.</li>
         </ul>
