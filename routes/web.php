@@ -188,12 +188,6 @@ Route::middleware('auth')
     ->name('projects.archive');
 
 
-Route::post(
-    '{project}/review',
-    [ProjectController::class, 'review']
-)->name('projects.review');
-
-
 Route::middleware('auth')
     ->put(
         '/projects/{project}/set-defense',
