@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Department;
-use App\Models\College;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -15,12 +14,8 @@ class DepartmentController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Department::with('college');
+        $query = Department::query();
 
-        // فلترة حسب الكلية
-        if ($request->has('college_id') && $request->college_id) {
-            $query->where('college_id', $request->college_id);
-        }
 
         // بحث
         if ($request->has('search') && $request->search) {
@@ -33,9 +28,8 @@ class DepartmentController extends Controller
         }
 
         $departments = $query->latest()->paginate(15);
-        $colleges = College::active()->get();
 
-        return view('admin.departments.index', compact('departments', 'colleges'));
+        return view('admin.departments.index', compact('departments'));
     }
 
     /**
@@ -43,8 +37,7 @@ class DepartmentController extends Controller
      */
     public function create()
     {
-        $colleges = College::active()->get();
-        return view('admin.departments.create', compact('colleges'));
+        return view('admin.departments.create');
     }
 
     /**
@@ -55,7 +48,6 @@ class DepartmentController extends Controller
         $validator = Validator::make($request->all(), [
             'name_ar' => 'required|string|max:255',
             'name_en' => 'nullable|string|max:255',
-            'college_id' => 'required|exists:colleges,id',
             'code' => 'nullable|string|max:50',
             'description' => 'nullable|string',
             'is_active' => 'boolean',
@@ -68,7 +60,6 @@ class DepartmentController extends Controller
         $department = Department::create([
             'name_ar' => $request->name_ar,
             'name_en' => $request->name_en,
-            'college_id' => $request->college_id,
             'code' => $request->code,
             'description' => $request->description,
             'is_active' => $request->is_active ?? true,
@@ -85,7 +76,7 @@ class DepartmentController extends Controller
      */
     public function show($id)
     {
-        $department = Department::with(['college', 'specializations'])->findOrFail($id);
+        $department = Department::with(['specializations'])->findOrFail($id);
         return view('admin.departments.show', compact('department'));
     }
 
@@ -95,8 +86,7 @@ class DepartmentController extends Controller
     public function edit($id)
     {
         $department = Department::findOrFail($id);
-        $colleges = College::active()->get();
-        return view('admin.departments.edit', compact('department', 'colleges'));
+        return view('admin.departments.edit', compact('department'));
     }
 
     /**
@@ -109,7 +99,6 @@ class DepartmentController extends Controller
         $validator = Validator::make($request->all(), [
             'name_ar' => 'required|string|max:255',
             'name_en' => 'nullable|string|max:255',
-            'college_id' => 'required|exists:colleges,id',
             'code' => 'nullable|string|max:50',
             'description' => 'nullable|string',
             'is_active' => 'boolean',
@@ -124,7 +113,6 @@ class DepartmentController extends Controller
         $department->update([
             'name_ar' => $request->name_ar,
             'name_en' => $request->name_en,
-            'college_id' => $request->college_id,
             'code' => $request->code,
             'description' => $request->description,
             'is_active' => $request->is_active ?? true,

@@ -19,14 +19,6 @@ class AuthController extends Controller
     }
 
     /**
-     * عرض صفحة التسجيل
-     */
-    public function showRegisterForm()
-    {
-        return view('auth.register');
-    }
-
-    /**
      * تسجيل الدخول
      */
     public function login(Request $request)
@@ -64,42 +56,6 @@ class AuthController extends Controller
     /**
      * تسجيل مستخدم جديد
      */
-    public function register(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:6|confirmed',
-            'role' => 'in:student,supervisor',
-            'student_id' => 'required_if:role,student|nullable|unique:users',
-            'employee_id' => 'required_if:role,supervisor|nullable|unique:users',
-            'phone' => 'nullable|string|max:20',
-
-        ]);
-
-        if ($validator->fails()) {
-            return back()->withErrors($validator)->withInput();
-        }
-
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role' => $request->role ?? 'student',
-            'student_id' => $request->student_id,
-            'employee_id' => $request->employee_id,
-            'phone' => $request->phone,
-            'specialization_id' => $request->specialization_id,
-            'is_active' => true,
-        ]);
-
-        Auth::login($user);
-
-        $this->logActivity('register', 'User', $user->id);
-
-        return $this->redirectBasedOnRole($user);
-    }
-
     /**
      * تسجيل الخروج
      */

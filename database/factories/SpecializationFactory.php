@@ -19,6 +19,8 @@ class SpecializationFactory extends Factory
             'code' => strtoupper($this->faker->unique()->lexify('SPEC???')),
             'description' => $this->faker->sentence(6),
             'duration_years' => $this->faker->randomElement([2, 4]),
+            'allows_bachelor' => true,
+            'allows_diploma' => true,
             'is_active' => true,
         ];
     }

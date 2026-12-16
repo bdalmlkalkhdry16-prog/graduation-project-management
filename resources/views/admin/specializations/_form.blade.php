@@ -31,9 +31,16 @@
         @error('code')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
     <div class="col-md-4 mb-3">
-        <label class="form-label">مدة الدراسة (سنوات)</label>
-        <input type="number" name="duration_years" class="form-control @error('duration_years') is-invalid @enderror" value="{{ old('duration_years', $specialization->duration_years ?? 4) }}" min="1" max="6">
-        @error('duration_years')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <label class="form-label">أنواع البرامج المسموحة <span class="text-danger">*</span></label>
+        <div class="form-check">
+            <input type="checkbox" name="allows_bachelor" value="1" class="form-check-input" id="allows_bachelor" {{ old('allows_bachelor', $specialization->allows_bachelor ?? true) ? 'checked' : '' }}>
+            <label class="form-check-label" for="allows_bachelor">بكالوريوس (4 سنوات)</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" name="allows_diploma" value="1" class="form-check-input" id="allows_diploma" {{ old('allows_diploma', $specialization->allows_diploma ?? true) ? 'checked' : '' }}>
+            <label class="form-check-label" for="allows_diploma">دبلوم (3 سنوات)</label>
+        </div>
+        @error('allows_bachelor')<div class="text-danger small">اختر نوع برنامج واحدًا على الأقل.</div>@enderror
     </div>
     <div class="col-md-4 mb-3">
         <div class="form-check mt-4">

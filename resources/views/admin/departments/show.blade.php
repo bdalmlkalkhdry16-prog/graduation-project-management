@@ -23,9 +23,6 @@
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">
-                        <strong>الكلية:</strong> {{ $department->college->name_ar ?? '-' }}
-                    </div>
-                    <div class="col-md-6">
                         <strong>الكود:</strong> {{ $department->code ?? '-' }}
                     </div>
                 </div>

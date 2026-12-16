@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Project;
 use App\Models\User;
-use App\Models\College;
 use App\Models\Department;
 use App\Models\Specialization;
 use App\Exports\ProjectsExport;
@@ -26,11 +25,10 @@ class ReportController extends Controller
             ->orderBy('academic_year', 'desc')
             ->pluck('academic_year');
 
-        $colleges = College::active()->get();
         $departments = Department::active()->get();
         $specializations = Specialization::active()->get();
 
-        return view('admin.reports.index', compact('years', 'colleges', 'departments', 'specializations'));
+        return view('admin.reports.index', compact('years', 'departments', 'specializations'));
     }
 
     public function generate(Request $request)
@@ -135,11 +133,6 @@ class ReportController extends Controller
             $specializationIds = Specialization::where('department_id', $request->department_id)->pluck('id');
             $query->whereIn('specialization_id', $specializationIds);
         }
-        if ($request->filled('college_id')) {
-            $departmentIds = Department::where('college_id', $request->college_id)->pluck('id');
-            $specializationIds = Specialization::whereIn('department_id', $departmentIds)->pluck('id');
-            $query->whereIn('specialization_id', $specializationIds);
-        }
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
@@ -158,11 +151,6 @@ class ReportController extends Controller
             $specializationIds = Specialization::where('department_id', $request->department_id)->pluck('id');
             $query->whereIn('specialization_id', $specializationIds);
         }
-        if ($request->filled('college_id')) {
-            $departmentIds = Department::where('college_id', $request->college_id)->pluck('id');
-            $specializationIds = Specialization::whereIn('department_id', $departmentIds)->pluck('id');
-            $query->whereIn('specialization_id', $specializationIds);
-        }
 
         return $query;
     }
@@ -178,11 +166,6 @@ class ReportController extends Controller
             $specializationIds = Specialization::where('department_id', $request->department_id)->pluck('id');
             $query->whereIn('specialization_id', $specializationIds);
         }
-        if ($request->filled('college_id')) {
-            $departmentIds = Department::where('college_id', $request->college_id)->pluck('id');
-            $specializationIds = Specialization::whereIn('department_id', $departmentIds)->pluck('id');
-            $query->whereIn('specialization_id', $specializationIds);
-        }
 
         return $query;
     }
@@ -193,7 +176,6 @@ class ReportController extends Controller
             'total_students' => User::where('role', 'student')->count(),
             'total_supervisors' => User::where('role', 'supervisor')->count(),
             'total_projects' => Project::count(),
-            'total_colleges' => College::count(),
             'total_departments' => Department::count(),
             'total_specializations' => Specialization::count(),
             'projects_by_status' => Project::select('status', DB::raw('count(*) as count'))

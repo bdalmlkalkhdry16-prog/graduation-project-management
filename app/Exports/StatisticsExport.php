@@ -20,7 +20,6 @@ class StatisticsExport implements FromArray, WithHeadings
         $data[] = ['إجمالي الطلاب', $this->stats['total_students']];
         $data[] = ['إجمالي المشرفين', $this->stats['total_supervisors']];
         $data[] = ['إجمالي المشاريع', $this->stats['total_projects']];
-        $data[] = ['إجمالي الكليات', $this->stats['total_colleges']];
         $data[] = ['إجمالي الأقسام', $this->stats['total_departments']];
         $data[] = ['إجمالي التخصصات', $this->stats['total_specializations']];
         $data[] = [];

@@ -15,7 +15,7 @@ class SpecializationController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Specialization::with('department.college');
+        $query = Specialization::with('department');
 
         // فلترة حسب القسم
         if ($request->has('department_id') && $request->department_id) {
@@ -33,7 +33,7 @@ class SpecializationController extends Controller
         }
 
         $specializations = $query->latest()->paginate(15);
-        $departments = Department::with('college')->active()->get();
+        $departments = Department::active()->get();
 
         return view('admin.specializations.index', compact('specializations', 'departments'));
     }
@@ -43,7 +43,7 @@ class SpecializationController extends Controller
      */
     public function create()
     {
-        $departments = Department::with('college')->active()->get();
+        $departments = Department::active()->get();
         return view('admin.specializations.create', compact('departments'));
     }
 
@@ -58,7 +58,8 @@ class SpecializationController extends Controller
             'department_id' => 'required|exists:departments,id',
             'code' => 'nullable|string|max:50',
             'description' => 'nullable|string',
-            'duration_years' => 'nullable|integer|min:1|max:6',
+            'allows_bachelor' => 'nullable|boolean|required_without:allows_diploma',
+            'allows_diploma' => 'nullable|boolean|required_without:allows_bachelor',
             'is_active' => 'boolean',
         ]);
 
@@ -72,7 +73,9 @@ class SpecializationController extends Controller
             'department_id' => $request->department_id,
             'code' => $request->code,
             'description' => $request->description,
-            'duration_years' => $request->duration_years ?? 2,
+            'allows_bachelor' => $request->boolean('allows_bachelor'),
+            'allows_diploma' => $request->boolean('allows_diploma'),
+            'duration_years' => $request->boolean('allows_bachelor') ? 4 : 3,
             'is_active' => $request->is_active ?? true,
         ]);
 
@@ -87,7 +90,7 @@ class SpecializationController extends Controller
      */
     public function show($id)
     {
-        $specialization = Specialization::with(['department.college', 'projects', 'students'])
+        $specialization = Specialization::with(['department', 'projects', 'students'])
             ->findOrFail($id);
         return view('admin.specializations.show', compact('specialization'));
     }
@@ -98,7 +101,7 @@ class SpecializationController extends Controller
     public function edit($id)
     {
         $specialization = Specialization::findOrFail($id);
-        $departments = Department::with('college')->active()->get();
+        $departments = Department::active()->get();
         return view('admin.specializations.edit', compact('specialization', 'departments'));
     }
 
@@ -115,7 +118,8 @@ class SpecializationController extends Controller
             'department_id' => 'required|exists:departments,id',
             'code' => 'nullable|string|max:50',
             'description' => 'nullable|string',
-            'duration_years' => 'nullable|integer|min:1|max:6',
+            'allows_bachelor' => 'nullable|boolean|required_without:allows_diploma',
+            'allows_diploma' => 'nullable|boolean|required_without:allows_bachelor',
             'is_active' => 'boolean',
         ]);
 
@@ -131,7 +135,9 @@ class SpecializationController extends Controller
             'department_id' => $request->department_id,
             'code' => $request->code,
             'description' => $request->description,
-            'duration_years' => $request->duration_years ?? 2,
+            'allows_bachelor' => $request->boolean('allows_bachelor'),
+            'allows_diploma' => $request->boolean('allows_diploma'),
+            'duration_years' => $request->boolean('allows_bachelor') ? 4 : 3,
             'is_active' => $request->is_active ?? true,
         ]);
 

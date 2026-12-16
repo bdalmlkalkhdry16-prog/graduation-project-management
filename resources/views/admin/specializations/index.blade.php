@@ -57,7 +57,7 @@
                                 <td>{{ $spec->name_ar }}</td>
                                 <td>{{ $spec->department->name_ar ?? '-' }}</td>
                                 <td>{{ $spec->code ?? '-' }}</td>
-                                <td>{{ $spec->duration_years }} سنوات</td>
+                                <td>{{ $spec->programTypesLabel() }}</td>
                                 <td>
                                     @if($spec->is_active)
                                         <span class="badge bg-success">نشط</span>

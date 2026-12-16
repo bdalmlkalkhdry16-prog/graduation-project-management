@@ -16,6 +16,12 @@ use Illuminate\Support\Facades\Validator;
 
 class ProjectController extends Controller
 {
+    /** وحدة مشاريع التخرج: لأطرافها فقط (طالب/مشرف/مدير). */
+    public function __construct()
+    {
+        $this->middleware('project.module');
+    }
+
     // ===========================
     // عرض قائمة المشاريع
     // ===========================
@@ -268,7 +274,7 @@ class ProjectController extends Controller
     public function show($id)
     {
         $project = Project::with([
-            'supervisor', 'specialization', 'specialization.department', 'specialization.department.college',
+            'supervisor', 'specialization', 'specialization.department',
             'students', 'files', 'evaluations', 'comments.user'
         ])->findOrFail($id);
 

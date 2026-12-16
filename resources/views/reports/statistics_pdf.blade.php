@@ -29,7 +29,6 @@
         <tr><th>إجمالي الطلاب</th><td>{{ $data['stats']['total_students'] }}</td></tr>
         <tr><th>إجمالي المشرفين</th><td>{{ $data['stats']['total_supervisors'] }}</td></tr>
         <tr><th>إجمالي المشاريع</th><td>{{ $data['stats']['total_projects'] }}</td></tr>
-        <tr><th>إجمالي الكليات</th><td>{{ $data['stats']['total_colleges'] }}</td></tr>
         <tr><th>إجمالي الأقسام</th><td>{{ $data['stats']['total_departments'] }}</td></tr>
         <tr><th>إجمالي التخصصات</th><td>{{ $data['stats']['total_specializations'] }}</td></tr>
     </table>

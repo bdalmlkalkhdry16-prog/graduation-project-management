@@ -31,7 +31,7 @@
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6">
-                        <strong>مدة الدراسة:</strong> {{ $specialization->duration_years }} سنوات
+                        <strong>البرامج المتاحة:</strong> {{ $specialization->programTypesLabel() }}
                     </div>
                     <div class="col-md-6">
                         <strong>الحالة:</strong>
