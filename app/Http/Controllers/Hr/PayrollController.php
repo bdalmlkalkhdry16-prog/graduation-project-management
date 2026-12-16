@@ -81,7 +81,7 @@ class PayrollController extends Controller
         return response()->streamDownload(function () use ($run) {
             $h = fopen('php://output', 'w');
             fwrite($h, "\xEF\xBB\xBF");
-            fputcsv($h, ['المحاضر', 'عدد المحاضرات', 'سعر المحاضرة', 'المبلغ', 'ملاحظة']);
+            fputcsv($h, ['المحاضر', 'عدد المحاضرات', 'سعر المحاضرة ('.LecturePayrollService::CURRENCY.')', 'المبلغ ('.LecturePayrollService::CURRENCY.')', 'ملاحظة']);
             foreach ($run->lines()->with('user')->get() as $l) {
                 fputcsv($h, [$l->user->name, $l->lectures, $l->rate, $l->amount, $l->note]);
             }

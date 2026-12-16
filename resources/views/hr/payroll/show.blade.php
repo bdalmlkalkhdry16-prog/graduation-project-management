@@ -16,7 +16,7 @@
     @endif
     <div class="card"><div class="card-body p-0"><div class="table-responsive">
         <table class="table mb-0 align-middle">
-            <thead><tr><th>المحاضر</th><th>المحاضرات المسجَّلة</th><th>المحاضرات المعتمدة</th><th>السعر</th><th>المبلغ</th><th>ملاحظة</th><th></th></tr></thead>
+            <thead><tr><th>المحاضر</th><th>المحاضرات المسجَّلة</th><th>المحاضرات المعتمدة</th><th>السعر ({{ \App\Services\LecturePayrollService::CURRENCY }})</th><th>المبلغ ({{ \App\Services\LecturePayrollService::CURRENCY }})</th><th>ملاحظة</th><th></th></tr></thead>
             <tbody>
             @foreach ($run->lines as $l)
                 <tr>

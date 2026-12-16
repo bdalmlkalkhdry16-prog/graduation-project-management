@@ -4,7 +4,7 @@
 <div class="container-fluid" style="max-width:900px">
     <h2 class="mb-3">رواتب المحاضرين</h2>
     @include('layouts._errors')
-    <div class="alert alert-info small">راتب المحاضر = سعر المحاضرة (من {{ number_format(\App\Services\LecturePayrollService::RATE_MIN) }} إلى {{ number_format(\App\Services\LecturePayrollService::RATE_MAX) }}، تحدده العمادة لكل مدرس من ملفه الوظيفي) × عدد المحاضرات التي أعطاها في الشهر، وتُحتسب من جلسات المحاضرات المسجَّلة في النظام.</div>
+    <div class="alert alert-info small">راتب المحاضر = سعر المحاضرة (من {{ number_format(\App\Services\LecturePayrollService::RATE_MIN) }} إلى {{ number_format(\App\Services\LecturePayrollService::RATE_MAX) }} {{ \App\Services\LecturePayrollService::CURRENCY }}، تحدده العمادة لكل مدرس من ملفه الوظيفي) × عدد المحاضرات التي أعطاها في الشهر، وتُحتسب من جلسات المحاضرات المسجَّلة في النظام.</div>
     <form method="POST" action="{{ route('hr.payroll.store') }}" class="card card-body mb-3">@csrf
         <div class="row g-2 align-items-end">
             <div class="col-md-4"><label class="form-label">احتساب كشف شهر</label><input type="month" name="month" class="form-control" max="{{ now()->format('Y-m') }}" value="{{ old('month', now()->format('Y-m')) }}" required></div>
@@ -12,7 +12,7 @@
         </div>
     </form>
     <div class="card"><div class="card-body p-0"><table class="table mb-0 align-middle">
-        <thead><tr><th>الشهر</th><th>المحاضرون</th><th>الإجمالي</th><th>الحالة</th><th></th></tr></thead>
+        <thead><tr><th>الشهر</th><th>المحاضرون</th><th>الإجمالي ({{ \App\Services\LecturePayrollService::CURRENCY }})</th><th>الحالة</th><th></th></tr></thead>
         <tbody>
         @forelse ($runs as $r)
             <tr><td>{{ $r->label() }}</td><td>{{ $r->lines_count }}</td><td>{{ number_format($r->total()) }}</td>

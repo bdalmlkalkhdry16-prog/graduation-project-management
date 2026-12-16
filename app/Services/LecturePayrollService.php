@@ -16,6 +16,7 @@ class LecturePayrollService
 {
     public const RATE_MIN = 3000;
     public const RATE_MAX = 5000;
+    public const CURRENCY = 'ريال يمني';
 
     /** @return array<int,int> user_id => عدد المحاضرات */
     public function lecturesByTeacher(int $year, int $month): array

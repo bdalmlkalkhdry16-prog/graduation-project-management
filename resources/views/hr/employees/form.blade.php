@@ -29,7 +29,7 @@
             <div class="col-md-6 mb-3"><label class="form-label">المؤهل العلمي</label>
                 <input name="qualification" class="form-control" maxlength="255" value="{{ old('qualification', $record->qualification) }}"></div>
         </div>
-        <div class="mb-3"><label class="form-label">سعر المحاضرة (للمحاضرين) — من {{ number_format(\App\Services\LecturePayrollService::RATE_MIN) }} إلى {{ number_format(\App\Services\LecturePayrollService::RATE_MAX) }}</label>
+        <div class="mb-3"><label class="form-label">سعر المحاضرة (للمحاضرين) — من {{ number_format(\App\Services\LecturePayrollService::RATE_MIN) }} إلى {{ number_format(\App\Services\LecturePayrollService::RATE_MAX) }} {{ \App\Services\LecturePayrollService::CURRENCY }}</label>
             <input type="number" name="lecture_rate" class="form-control" style="max-width:240px" min="{{ \App\Services\LecturePayrollService::RATE_MIN }}" max="{{ \App\Services\LecturePayrollService::RATE_MAX }}" value="{{ old('lecture_rate', $record->lecture_rate) }}">
             <div class="form-text">يحدده القرار الصادر عن العمادة لكل مدرس؛ اتركه فارغًا لمن لا يُحتسب راتبه بالمحاضرة.</div></div>
         <div class="mb-3"><label class="form-label">ملاحظات</label><textarea name="notes" rows="3" class="form-control" maxlength="2000">{{ old('notes', $record->notes) }}</textarea></div>
