@@ -22,6 +22,7 @@
         <div class="col-md-6 mb-2"><strong>الحالة:</strong> {{ \App\Models\EmployeeRecord::STATUSES[$r->status] ?? $r->status }}</div>
         <div class="col-md-6 mb-2"><strong>تاريخ التعيين:</strong> {{ $r->hire_date?->format('Y-m-d') ?? '-' }}</div>
         <div class="col-md-6 mb-2"><strong>تاريخ انتهاء الخدمة:</strong> {{ $r->end_date?->format('Y-m-d') ?? '-' }}</div>
+        <div class="col-md-6 mb-2"><strong>سعر المحاضرة:</strong> {{ $r->lecture_rate ? number_format($r->lecture_rate) : '-' }}</div>
         <div class="col-md-12 mb-2"><strong>المؤهل:</strong> {{ $r->qualification ?: '-' }}</div>
         <div class="col-md-12"><strong>ملاحظات:</strong> {{ $r->notes ?: '-' }}</div>
     </div></div>

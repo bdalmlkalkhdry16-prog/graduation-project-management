@@ -1048,6 +1048,20 @@ Route::middleware(['auth', 'permission:hr.manage'])->prefix('hr')->name('hr.')->
     Route::get('attendance/report', [\App\Http\Controllers\Hr\StaffAttendanceController::class, 'report'])->name('attendance.report');
 });
 
+// رواتب المحاضرين (الموارد البشرية/المدير).
+Route::middleware(['auth', 'permission:hr.payroll.manage'])->prefix('hr/payroll')->name('hr.payroll.')->group(function () {
+    $c = \App\Http\Controllers\Hr\PayrollController::class;
+    Route::get('/', [$c, 'index'])->name('index');
+    Route::post('/', [$c, 'store'])->name('store');
+    Route::get('{run}', [$c, 'show'])->name('show');
+    Route::get('{run}/export', [$c, 'export'])->name('export');
+    Route::post('{run}/approve', [$c, 'approve'])->name('approve');
+    Route::delete('{run}', [$c, 'destroy'])->name('destroy');
+    Route::put('lines/{line}', [$c, 'updateLine'])->name('lines.update');
+});
+
+Route::middleware(['auth', 'employee'])->get('my/payroll', [\App\Http\Controllers\Hr\MyPayrollController::class, 'index'])->name('hr.my-payroll');
+
 // إجازات الموظف نفسه.
 Route::middleware(['auth', 'employee'])->prefix('my/leaves')->name('hr.my-leaves.')->group(function () {
     Route::get('/', [\App\Http\Controllers\Hr\MyLeaveController::class, 'index'])->name('index');

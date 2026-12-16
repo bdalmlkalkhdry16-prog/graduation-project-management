@@ -75,6 +75,7 @@ class EmployeeController extends Controller
             'hire_date' => ['nullable', 'date', 'before_or_equal:today'],
             'end_date' => ['nullable', 'date', 'after_or_equal:hire_date', 'required_if:status,ended'],
             'qualification' => ['nullable', 'string', 'max:255'],
+            'lecture_rate' => ['nullable', 'integer', 'between:'.\App\Services\LecturePayrollService::RATE_MIN.','.\App\Services\LecturePayrollService::RATE_MAX],
             'notes' => ['nullable', 'string', 'max:2000'],
         ]);
         if ($data['status'] !== 'ended') {

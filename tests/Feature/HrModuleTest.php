@@ -95,6 +95,6 @@ class HrModuleTest extends TestCase
         $this->seed(RolesAndPermissionsSeeder::class);
         $admin = User::factory()->create(['role' => 'admin']);
         $this->actingAs($admin)->get(route('admin.users.create'))->assertOk()->assertSee('الموارد البشرية');
-        $this->assertSame(['hr.manage'], Role::where('slug', 'hr_officer')->firstOrFail()->permissions->pluck('slug')->all());
+        $this->assertEqualsCanonicalizing(['hr.manage', 'hr.payroll.manage'], Role::where('slug', 'hr_officer')->firstOrFail()->permissions->pluck('slug')->all());
     }
 }

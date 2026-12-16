@@ -144,6 +144,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'description' => 'إدارة الملفات الوظيفية للموظفين وأعضاء هيئة التدريس والمسميات الوظيفية',
                 'permissions' => [
                     'hr.manage',
+                    'hr.payroll.manage',
                 ],
             ],
             // الشؤون الأكاديمية: إدارة المقررات والبرامج والخطط الدراسية والفصول والشعب (دور للمسجّل/عميد الكلية).

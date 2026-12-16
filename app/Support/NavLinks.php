@@ -54,6 +54,8 @@ class NavLinks
         $has('hr.manage') ? ['hr.leaves.index', 'fa-umbrella-beach', 'طلبات الإجازات', 'hr.leaves.*', 'الموارد البشرية'] : null,
         $has('hr.manage') ? ['hr.leave-types.index', 'fa-list-alt', 'أنواع الإجازات', 'hr.leave-types.*', 'الموارد البشرية'] : null,
         $has('hr.manage') ? ['hr.attendance.sheet', 'fa-user-clock', 'حضور الموظفين', 'hr.attendance.*', 'الموارد البشرية'] : null,
+        $has('hr.payroll.manage') ? ['hr.payroll.index', 'fa-money-check-alt', 'رواتب المحاضرين', 'hr.payroll.*', 'الموارد البشرية'] : null,
+        $u->role !== 'student' && $u->facultyProfile ? ['hr.my-payroll', 'fa-wallet', 'مستحقاتي', 'hr.my-payroll', 'الموارد البشرية'] : null,
         $u->role !== 'student' ? ['hr.my-leaves.index', 'fa-umbrella-beach', 'إجازاتي', 'hr.my-leaves.*', 'الموارد البشرية'] : null,
         Gate::allows('manage', AcademicSetting::class) ? ['academic-settings.edit', 'fa-sliders-h', 'الإعدادات الأكاديمية', 'academic-settings.*', 'إعدادات النظام'] : null,
         ]));

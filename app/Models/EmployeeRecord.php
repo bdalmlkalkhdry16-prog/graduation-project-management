@@ -10,7 +10,7 @@ class EmployeeRecord extends Model
     public const TYPES = ['permanent' => 'دائم', 'contract' => 'عقد', 'part_time' => 'جزئي / محاضر'];
     public const STATUSES = ['active' => 'على رأس العمل', 'on_leave' => 'في إجازة', 'suspended' => 'موقوف', 'ended' => 'منتهي الخدمة'];
 
-    protected $fillable = ['user_id', 'job_title_id', 'department_id', 'employment_type', 'hire_date', 'status', 'end_date', 'qualification', 'notes'];
+    protected $fillable = ['user_id', 'job_title_id', 'department_id', 'employment_type', 'hire_date', 'status', 'end_date', 'qualification', 'lecture_rate', 'notes'];
 
     protected function casts(): array
     {
